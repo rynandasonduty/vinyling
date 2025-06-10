@@ -1,846 +1,167 @@
 <!DOCTYPE html>
-   <html lang="en">
-   <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-      <!--=============== FAVICON ===============-->
-      <link rel="shortcut icon" href="Front/assets/img/disc-line.png" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('Front/assets/img/disc-line.png') }}" type="image/x-icon">
 
-      <!--=============== REMIXICONS ===============-->
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 
-      <!--=============== SWIPER CSS ===============-->
-      <link rel="stylesheet" href="Front/assets/css/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css">
 
-      <!--=============== CSS ===============-->
-      <link rel="stylesheet" href="Front/assets/css/styles.css">
+    <link rel="stylesheet" href="{{ asset('Front/assets/css/swiper-bundle.min.css') }}">
 
-      <title>Vinyling</title>
-   </head>
-   <body>
-      <!--==================== HEADER ====================-->
-      <header class="header" id="header">
-         <nav class="nav container">
-            <a href="#" class="nav__logo">
-               <i class="ri-disc-line w-6 h-6"></i>
-               Vinyling
-            </a>
-            
-            <div class="nav__menu">
-               <ul class="nav__list">
-                  <li class="nav__item">
-                     <a href="#home" class="nav__link active-link">
-                        <i class="ri-home-line"></i>
-                        <span>Home</span>
-                     </a>
-                  </li>
+    <link rel="stylesheet" href="{{ asset('Front/assets/css/styles.css') }}">
 
-                  <!-- <li class="nav__item">
-                     <a href="#featured" class="nav__link">
-                        <i class="ri-book-3-line"></i>
-                        <span>Feature</span>
-                     </a>
-                  </li> -->
+    <title>Vinyling - Feel the Rhythm</title>
+</head>
+<body>
+   
+    @include('layouts.partials._main-nav')
 
-                  <li class="nav__item">
-                     <a href="#discount" class="nav__link">
-                        <i class="ri-price-tag-3-line"></i>
-                        <span>Discount</span>
-                     </a>
-                  </li>
-
-                  <li class="nav__item">
-                     <a href="#new" class="nav__link">
-                        <i class="ri-bookmark-line"></i>
-                        <span>New Release</span>
-                     </a>
-                  </li>
-
-                  <li class="nav__item">
-                     <a href="#testimonial" class="nav__link">
-                        <i class="ri-message-3-line"></i>
-                        <span>Testimonial</span>
-                     </a>
-                  </li>
-               </ul>
-            </div>
-
-            <div class="nav__actions">
-               <!-- Search button -->
-               <i class="ri-search-line search-button" id="search-button"></i>
-               
-               <!-- Login button -->
-               <i class="ri-user-line login-button" id="login-button"></i>
-
-               <!-- Theme button -->
-               <i class="ri-moon-line change-theme" id="theme-button"></i>
-            </div>
-         </nav>
-      </header>
-
-      <!--==================== SEARCH ====================-->
-      <div class="search" id="search-content">
-         <form action="" class="search__form">
+    <div class="search" id="search-content">
+        <form action="" class="search__form">
             <i class="ri-search-line search__icon"></i>
             <input type="search" placeholder="What are you looking for?" class="search__input">
-         </form>
+        </form>
+        <i class="ri-close-line search__close" id="search-close"></i>
+    </div>
 
-         <i class="ri-close-line search__close" id="search-close"></i>
-      </div>
-
-      <!--==================== LOGIN ====================-->
-      <div class="login grid" id="login-content">
+    <div class="login grid" id="login-content">
         <i class="ri-close-line login__close" id="login-close"></i>
         <div class="navbarmenu">
             @if (Route::has('login'))
-            <div class="button">
-                @auth
-                    <a href="{{ url('/home') }}" style="color: white">Dashboard</a>
-                @else
-                    <a href="{{ route('login') }}" style="color: white">Login</a>
-            </div>
-
-        @if (Route::has('register'))
-        <div class="button">
-            <a href="{{ route('register') }}"style="color: white">Register</a>
+                <div class="button">
+                    @auth
+                        <a href="{{ url('/home') }}" style="color: white">Dashboard</a>
+                    @else
+                        <a href="{{ route('login') }}" style="color: white">Login</a>
+                </div>
+                @if (Route::has('register'))
+                    <div class="button">
+                        <a href="{{ route('register') }}" style="color: white">Register</a>
+                    </div>
+                @endif
+            @endauth
             @endif
-        @endauth
-        @endif
         </div>  
-        </div>
-      </div>
+    </div>
 
-      <!--==================== MAIN ====================-->
-      <main class="main">
-         <!--==================== HOME ====================-->
-         <section class="home section" id="home">
+    <main class="main">
+        <section class="home section" id="home">
             <div class="home__container container grid">
-               <div class="home__data">
-                  <h1 class="home__title">
-                     Feel the <u>Rythm</u>, <br>
-                     Live the <span style="color: #4960D4;">Moment</span>.
-                  </h1>
+                <div class="home__data">
+                    <h1 class="home__title">
+                        Feel the <u>Rhythm</u>, <br>
+                        Live the <span style="color: var(--first-color-alt);">Moment</span>.
+                    </h1>
+                    <p class="home__description">
+                        In a world of noise, music is clarity. It dances in our hearts, whispers through time, and reminds us who we are.
+                    </p>
+                    <a href="#new" class="button">Explore Collection</a>
+                </div>
 
-                  <p class="home__description">
-                     In a world of noise, music is clarity. It dances in our hearts, whispers through time, and reminds us who we are.
-                  </p>
-
-                  <a href="#" class="button">Explore Now</a>
-               </div>
-
-               <div class="home__images">
-                  <div class="home__swiper swiper">
-                     <div class="swiper-wrapper">
-                        <article class="home__article swiper-slide">
-                           <img src="Front/assets/img/vinyl1.jpg" alt="image" class="home__img">
-                        </article>
-
-                        <article class="home__article swiper-slide">
-                           <img src="Front/assets/img/vinyl2.webp" alt="image" class="home__img">
-                        </article>
-
-                        <article class="home__article swiper-slide">
-                           <img src="Front/assets/img/vinyl3.webp" alt="image" class="home__img">
-                        </article>
-
-                        <article class="home__article swiper-slide">
-                           <img src="Front/assets/img/vinyl4.webp" alt="image" class="home__img">
-                        </article>
-                     </div>
-                  </div>
-               </div>
+                <div class="home__images">
+                    <div class="home__swiper swiper">
+                        <div class="swiper-wrapper">
+                            <article class="home__article swiper-slide"><img src="{{ asset('Front/assets/img/vinyl1.jpg') }}" alt="Vinyl Image" class="home__img"></article>
+                            <article class="home__article swiper-slide"><img src="{{ asset('Front/assets/img/vinyl2.webp') }}" alt="Vinyl Image" class="home__img"></article>
+                            <article class="home__article swiper-slide"><img src="{{ asset('Front/assets/img/vinyl3.webp') }}" alt="Vinyl Image" class="home__img"></article>
+                        </div>
+                    </div>
+                </div>
             </div>
-         </section>
 
-         <!--==================== SERVICES ====================-->
-         <section class="services section">
-            <div class="services__container container grid">
-               <article class="services__card">
-                  <i class="ri-cash-line"></i>
-                  <h3 class="services__title">Timeless Sound, Honest Price</h3>
-                  <p class="services__description">
-                     Experience rich, soul-stirring music <br>
-                     — without breaking the beat.</p>
-               </article>
-
-               <article class="services__card">
-                  <i class="ri-book-2-line"></i>
-                  <h3 class="services__title">A Universe of Sound</h3>
-                  <p class="services__description">
-                     Discover diverse genres, artists, and eras <br>
-                     from every corner of the musical world.
-               </article>
-
-               <article class="services__card">
-                  <i class="ri-medal-2-line"></i>
-                  <h3 class="services__title">Pure Sound. No Compromise</h3>
-                  <p class="services__description">Lose yourself in warm, authentic audio <br> crafted for true music lovers. </p>
-               </article>
+            <div class="philosophy__container container grid">
+                <article class="philosophy__card">
+                    <i class="ri-music-2-line"></i>
+                    <h3 class="philosophy__title">Curated with Passion</h3>
+                    <p class="philosophy__description">Each record in our collection is handpicked to ensure quality and a story worth telling.</p>
+                </article>
+                <article class="philosophy__card">
+                    <i class="ri-customer-service-2-line"></i>
+                    <h3 class="philosophy__title">For Music Lovers</h3>
+                    <p class="philosophy__description">We are a community, here to help you discover the soundtrack of your life.</p>
+                </article>
+                <article class="philosophy__card">
+                    <i class="ri-medal-2-line"></i>
+                    <h3 class="philosophy__title">Pristine Quality</h3>
+                    <p class="philosophy__description">We guarantee every vinyl is in prime condition for an authentic audio experience.</p>
+                </article>
+                <article class="philosophy__card">
+                    <i class="ri-album-line"></i>
+                    <h3 class="philosophy__title">The Analog Experience</h3>
+                    <p class="philosophy__description">Rediscover the intentional, tactile ritual of listening to music in its purest physical form.</p>
+                </article>
             </div>
-         </section>
+        </section>
 
-         <!--==================== FEATURED ====================-->
-         <!-- <section class="featured section" id="featured">
-            <h2 class="section__title">
-               Feature
-            </h2> -->
-<!-- 
-            <div class="featured__container container">
-               <div class="featured__swiper swiper">
-                  <div class="swiper-wrapper">
-                     <article class="featured__card swiper-slide">
-                        <img src="assets/img/book-1.png" alt="image" class="featured__img">
-
-                        <h2 class="featured__title">Featured Book</h2>
-                        <div class="featured__prices">
-                           <span class="featured__discount">$11.99</span>
-                           <span class="featured__price">$19.99</span>
-                        </div>
-
-                        <button class="button">Add To Cart</button>
-
-                        <div class="featured__actions">
-                           <button><i class="ri-search-line"></i></button>
-                           <button><i class="ri-heart-3-line"></i></button>
-                           <button><i class="ri-eye-line"></i></button>
-                        </div>
-                     </article>
-
-                     <article class="featured__card swiper-slide">
-                        <img src="assets/img/book-2.png" alt="image" class="featured__img">
-
-                        <h2 class="featured__title">Featured Book</h2>
-                        <div class="featured__prices">
-                           <span class="featured__discount">$11.99</span>
-                           <span class="featured__price">$19.99</span>
-                        </div>
-
-                        <button class="button">Add To Cart</button>
-
-                        <div class="featured__actions">
-                           <button><i class="ri-search-line"></i></button>
-                           <button><i class="ri-heart-3-line"></i></button>
-                           <button><i class="ri-eye-line"></i></button>
-                        </div>
-                     </article>
-
-                     <article class="featured__card swiper-slide">
-                        <img src="assets/img/book-3.png" alt="image" class="featured__img">
-
-                        <h2 class="featured__title">Featured Book</h2>
-                        <div class="featured__prices">
-                           <span class="featured__discount">$11.99</span>
-                           <span class="featured__price">$19.99</span>
-                        </div>
-
-                        <button class="button">Add To Cart</button>
-
-                        <div class="featured__actions">
-                           <button><i class="ri-search-line"></i></button>
-                           <button><i class="ri-heart-3-line"></i></button>
-                           <button><i class="ri-eye-line"></i></button>
-                        </div>
-                     </article>
-
-                     <article class="featured__card swiper-slide">
-                        <img src="assets/img/book-4.png" alt="image" class="featured__img">
-
-                        <h2 class="featured__title">Featured Book</h2>
-                        <div class="featured__prices">
-                           <span class="featured__discount">$11.99</span>
-                           <span class="featured__price">$19.99</span>
-                        </div>
-
-                        <button class="button">Add To Cart</button>
-
-                        <div class="featured__actions">
-                           <button><i class="ri-search-line"></i></button>
-                           <button><i class="ri-heart-3-line"></i></button>
-                           <button><i class="ri-eye-line"></i></button>
-                        </div>
-                     </article>
-                     
-                     <article class="featured__card swiper-slide">
-                        <img src="assets/img/book-5.png" alt="image" class="featured__img">
-
-                        <h2 class="featured__title">Featured Book</h2>
-                        <div class="featured__prices">
-                           <span class="featured__discount">$11.99</span>
-                           <span class="featured__price">$19.99</span>
-                        </div>
-
-                        <button class="button">Add To Cart</button>
-
-                        <div class="featured__actions">
-                           <button><i class="ri-search-line"></i></button>
-                           <button><i class="ri-heart-3-line"></i></button>
-                           <button><i class="ri-eye-line"></i></button>
-                        </div>
-                     </article>
-
-                     <article class="featured__card swiper-slide">
-                        <img src="assets/img/book-6.png" alt="image" class="featured__img">
-
-                        <h2 class="featured__title">Featured Book</h2>
-                        <div class="featured__prices">
-                           <span class="featured__discount">$11.99</span>
-                           <span class="featured__price">$19.99</span>
-                        </div>
-
-                        <button class="button">Add To Cart</button>
-
-                        <div class="featured__actions">
-                           <button><i class="ri-search-line"></i></button>
-                           <button><i class="ri-heart-3-line"></i></button>
-                           <button><i class="ri-eye-line"></i></button>
-                        </div>
-                     </article>
-
-                     <article class="featured__card swiper-slide">
-                        <img src="assets/img/book-7.png" alt="image" class="featured__img">
-
-                        <h2 class="featured__title">Featured Book</h2>
-                        <div class="featured__prices">
-                           <span class="featured__discount">$11.99</span>
-                           <span class="featured__price">$19.99</span>
-                        </div>
-
-                        <button class="button">Add To Cart</button>
-
-                        <div class="featured__actions">
-                           <button><i class="ri-search-line"></i></button>
-                           <button><i class="ri-heart-3-line"></i></button>
-                           <button><i class="ri-eye-line"></i></button>
-                        </div>
-                     </article>
-
-                     <article class="featured__card swiper-slide">
-                        <img src="assets/img/book-8.png" alt="image" class="featured__img">
-
-                        <h2 class="featured__title">Featured Book</h2>
-                        <div class="featured__prices">
-                           <span class="featured__discount">$11.99</span>
-                           <span class="featured__price">$19.99</span>
-                        </div>
-
-                        <button class="button">Add To Cart</button>
-
-                        <div class="featured__actions">
-                           <button><i class="ri-search-line"></i></button>
-                           <button><i class="ri-heart-3-line"></i></button>
-                           <button><i class="ri-eye-line"></i></button>
-                        </div>
-                     </article>
-
-                     <article class="featured__card swiper-slide">
-                        <img src="assets/img/book-9.png" alt="image" class="featured__img">
-
-                        <h2 class="featured__title">Featured Book</h2>
-                        <div class="featured__prices">
-                           <span class="featured__discount">$11.99</span>
-                           <span class="featured__price">$19.99</span>
-                        </div>
-
-                        <button class="button">Add To Cart</button>
-
-                        <div class="featured__actions">
-                           <button><i class="ri-search-line"></i></button>
-                           <button><i class="ri-heart-3-line"></i></button>
-                           <button><i class="ri-eye-line"></i></button>
-                        </div>
-                     </article>
-
-                     <article class="featured__card swiper-slide">
-                        <img src="assets/img/book-10.png" alt="image" class="featured__img">
-
-                        <h2 class="featured__title">Featured Book</h2>
-                        <div class="featured__prices">
-                           <span class="featured__discount">$11.99</span>
-                           <span class="featured__price">$19.99</span>
-                        </div>
-
-                        <button class="button">Add To Cart</button>
-
-                        <div class="featured__actions">
-                           <button><i class="ri-search-line"></i></button>
-                           <button><i class="ri-heart-3-line"></i></button>
-                           <button><i class="ri-eye-line"></i></button>
-                        </div>
-                     </article>
-                  </div>
-
-                  <div class="swiper-button-prev">
-                     <i class="ri-arrow-left-s-line"></i>
-                  </div>
-
-                  <div class="swiper-button-next">
-                     <i class="ri-arrow-right-s-line"></i>
-                  </div>
-               </div> -->
-            <!-- </div> -->
-         <!-- </section> -->
-
-         <!--==================== DISCOUNT ====================-->
-         <section class="discount section" id="discount">
-            <div class="discount__container container grid">
-               <div class="discount__data">
-                  <h2 class="discount__title section__title">
-                     Up To 50% Discount 
-                  </h2>
-
-                  <p class="discount__description">
-                     Take advantage of the discount days we 
-                     have for you, buy books from your favorite 
-                     artists, the more you buy, the more 
-                     discounts we have for you.
-                  </p>
-
-                  <a href="home" class="button">Shop Now</a>
-               </div>
-
-               <div class="discount__images">
-                  <img src="Front/assets/img/vinyl5.webp" alt="" class="discount__img-1">
-                  <img src="Front/assets/img/vinyl.webp" alt="" class="discount__img-2">
-               </div>
+        <section class="announcements section">
+            <div class="announcements__container container swiper">
+                <div class="swiper-wrapper">
+                    <div class="announcements__slide swiper-slide">
+                        <h2 class="announcements__title">Summer Sale is On!</h2>
+                        <p class="announcements__description">Enjoy discounts up to 30% for all records from the 80s. Limited time offer!</p>
+                        <a href="#new" class="button button--alt">Shop Now</a>
+                    </div>
+                    <div class="announcements__slide swiper-slide">
+                        <h2 class="announcements__title">New Arrivals This Week</h2>
+                        <p class="announcements__description">Fresh pressings and rare finds have just landed. Be the first to explore the latest additions to our collection.</p>
+                        <a href="#new" class="button button--alt">Discover Now</a>
+                    </div>
+                    <div class="announcements__slide swiper-slide">
+                        <h2 class="announcements__title">Listening Party Event</h2>
+                        <p class="announcements__description">Join us this Saturday for an exclusive listening party featuring classic jazz albums. Limited spots available!</p>
+                        <a href="#" class="button button--alt">Learn More</a>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
             </div>
-         </section>
+        </section>
 
-         <!--==================== NEW BOOKS ====================-->
-         <section class="new section" id="new">
-            <h2 class="section__title">
-               New Release
-            </h2>
-
-            <div class="new__container container">
-               <div class="new__swiper swiper">
-                  <div class="swiper-wrapper">
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/vinyl.webp" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Example</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/vinyl2.webp" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Simple</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/vinyl3.webp" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Sang Mentari</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/vinyl.webp" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Mengejar Pelangi</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/vinyl8.webp" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Camar</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/vinyl9.webp" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Gadis Kretek</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/vinyl4.webp" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Seven Years</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/vinyl5.webp" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Mama Told Me</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/vinyl7.webp" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Tinggallah</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/vinyl.webp" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">So Far Away</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-                  </div>
-               </div>
-
-               <div class="new__swiper swiper">
-                  <div class="swiper-wrapper">
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/book-10.png" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Sevenfold</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/book-9.png" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Dark Knight</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/book-8.png" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Will You Stay?</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/book-7.png" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">The One I Love</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/book-6.png" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Merpatiku</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/book-5.png" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Cadar Itu</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/book-4.png" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Rintik Malam</h2>
-                           <div class="new__prices">
-                              <span class="new__discount`">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/book-3.png" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Stay</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/book-2.png" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Cry Again</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-
-                     <a href="#" class="new__card swiper-slide">
-                        <img src="Front/assets/img/book-1.png" alt="image" class="new__img">
-
-                        <div>
-                           <h2 class="new__title">Always On My Mind</h2>
-                           <div class="new__prices">
-                              <span class="new__discount">$7.99</span>
-                              <span class="new__price">$14.99</span>
-                           </div>
-   
-                           <div class="new__stars">
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-fill"></i>
-                              <i class="ri-star-half-fill"></i>
-                           </div>
-                        </div>
-                     </a>
-                  </div>
-               </div>
+        <section class="featured section" id="featured">
+            <h2 class="section__title">Choice of the Week</h2>
+            <div class="featured__container container grid">
+                <div class="featured__image">
+                    <img src="{{ asset('Front/assets/img/vinyl5.webp') }}" alt="Featured Vinyl">
+                </div>
+                <div class="featured__data">
+                    <h3 class="featured__artist">Fleetwood Mac</h3>
+                    <h1 class="featured__album-title">Rumours</h1>
+                    <p class="featured__description">An icon of the 70s, this album is a masterpiece of songwriting and raw emotion. A must-have for any serious collector.</p>
+                    <div class="featured__price">Rp 450.000</div>
+                    <a href="#" class="button button--flex">View Details <i class="ri-arrow-right-s-line"></i></a>
+                </div>
             </div>
-         </section>
+        </section>
 
-         <!--==================== JOIN ====================-->
-         <!-- <section class="join section">
-            <div class="join__container">
-               <img src="assets/img/join-bg.jpg" alt="image" class="join__bg">
-
-               <div class="join__data container grid">
-                  <h2 class="join__title section__title">
-                     Subscribe To Receive <br>
-                     The Latest Updates
-                  </h2>
-   
-                  <form action="" class="join__form">
-                     <input type="email" placeholder="Enter email" class="join__input">
-                     <button type="submit" class="join__button button">Subscribe</button>
-                  </form>
-               </div>
+        <section class="new section" id="new">
+            <h2 class="section__title">Product Catalog</h2>
+            <div class="product-grid__container container"> 
+                @forelse($vinyls as $vinyl)
+                    <article class="product-card">
+                        <div class="product-card__image-wrapper">
+                            <a href="{{ route('vinyl.show', $vinyl->id) }}"><img src="{{ asset('uploads/' . $vinyl->coverImage) }}" alt="{{ $vinyl->title }}" class="product-card__image"></a>
+                        </div>
+                        <div class="product-card__content">
+                            <a href="{{ route('vinyl.show', $vinyl->id) }}" class="product-card__link">
+                                <h3 class="product-card__title">{{ $vinyl->title }}</h3>
+                                <p class="product-card__artist">{{ $vinyl->artist }}</p>
+                            </a>
+                            <div class="product-card__footer">
+                                <span class="product-card__price">Rp {{ number_format($vinyl->price, 0, ',', '.') }}</span>
+                                <button class="button product-card__button"><i class="ri-shopping-cart-line"></i></button>
+                            </div>
+                        </div>
+                    </article>
+                @empty
+                    <p style="text-align: center; width: 100%;">No vinyl records available at the moment.</p>
+                @endforelse
             </div>
-         </section> -->
+        </section>
 
          <!--==================== TESTIMONIAL ====================-->
          <section class="testimonial section" id="testimonial">
@@ -873,7 +194,7 @@
 
                         <h2 class="testimonial__title">Rian Ady</h2>
                         <p class="testimonial__description">
-                           Sebagai penggemar musik klasik dan jazz, saya kagum dengan kualitas audio dan pilihan albumnya. Rasanya seperti punya rak vinyl pribadi di rumah, tapi versi digital yang lebih praktis.
+                           Sebagai penggemar musik klasik dan jazz, saya kagum dengan kualitas audio dan pilihan albumnya. Rasanya seperti punya rak vinyl pribadi di rumah, tapi versi digital yang praktis.
                         </p>
 
                         <div class="testimonial__stars">
@@ -1032,18 +353,9 @@
          </span>
       </footer>
 
-      <!--========== SCROLL UP ==========-->
-      <a href="#" class="scrollup" id="scroll-up">
-         <i class="ri-arrow-up-line"></i>
-      </a>
-
-      <!--=============== SCROLLREVEAL ===============-->
-      <script src="Front/assets/js/scrollreveal.min.js"></script>
-
-      <!--=============== SWIPER JS ===============-->
-      <script src="Front/assets/js/swiper-bundle.min.js"></script>
-
-      <!--=============== MAIN JS ===============-->
-      <script src="Front/assets/js/main.js"></script>
+   <a href="#" class="scrollup" id="scroll-up"><i class="ri-arrow-up-line"></i></a>
+    <script src="{{ asset('Front/assets/js/scrollreveal.min.js') }}"></script>
+    <script src="{{ asset('Front/assets/js/swiper-bundle.min.js') }}"></script>
+    <script src="{{ asset('Front/assets/js/main.js') }}"></script>
    </body>
 </html>

@@ -1,25 +1,23 @@
-/*=============== GOOGLE FONTS ===============*/
-@import url("https://fonts.googleapis.com/css2?family=Montagu+Slab:wght@500&family=Montserrat:wght@400;500;600&display=swap");
-
 /*=============== VARIABLES CSS ===============*/
 :root {
   --header-height: 3.5rem;
 
   /*========== Colors ==========*/
-  /*Color mode HSL(hue, saturation, lightness)*/
   --first-color: rgb(73, 96, 212);
+  --first-color-alt: hsl(232, 53%, 52%);
   --title-color: hsl(230, 70%, 16%);
   --text-color: hsl(230, 16%, 45%);
+  --text-color-light: hsl(230, 12%, 60%);
   --border-color: hsl(230, 50%, 90%);
   --white-color: hsl(0, 0%, 100%);
   --body-color: hsl(230, 100%, 96%);
   --container-color: hsl(230, 100%, 97%);
 
   /*========== Font and typography ==========*/
-  /*.5rem = 8px | 1rem = 16px ...*/
   --body-font: "Montserrat", sans-serif;
-  --second-font: "Montagu Slab", serif;
-  --biggest-font-size: 3rem;
+  --heading-font: "Playfair Display", serif;
+  /* PERBAIKAN: Ukuran font judul utama diperkecil */
+  --biggest-font-size: 2.8rem;
   --h1-font-size: 1.5rem;
   --h2-font-size: 1.25rem;
   --h3-font-size: 1rem;
@@ -28,7 +26,6 @@
   --smaller-font-size: .75rem;
 
   /*========== Font weight ==========*/
-  --font-regular: 400;
   --font-medium: 500;
   --font-semi-bold: 600;
 
@@ -37,9 +34,9 @@
   --z-fixed: 100;
 }
 
-/*========== Responsive typography ==========*/
 @media screen and (min-width: 1150px) {
   :root {
+    /* PERBAIKAN: Ukuran font judul utama di desktop juga diperkecil */
     --biggest-font-size: 3rem;
     --h1-font-size: 2.25rem;
     --h2-font-size: 1.5rem;
@@ -61,29 +58,18 @@ html {
   scroll-behavior: smooth;
 }
 
-body,
-input,
-button {
+body {
   font-family: var(--body-font);
   font-size: var(--normal-font-size);
-}
-
-body {
   background-color: var(--body-color);
   color: var(--text-color);
   transition: background-color .4s;
 }
 
-input,
-button {
-  border: none;
-  outline: none;
-}
-
 h1, h2, h3, h4 {
   color: var(--title-color);
-  font-family: var(--second-font);
-  font-weight: var(--font-medium);
+  font-family: var(--heading-font);
+  font-weight: 700;
 }
 
 ul {
@@ -100,21 +86,27 @@ img {
   height: auto;
 }
 
-/*=============== THEME ===============*/
-/*========== Variables Dark theme ==========*/
+input,
+button {
+  font-family: var(--body-font);
+  font-size: var(--normal-font-size);
+  border: none;
+  outline: none;
+}
+
+/*=============== THEME (DARK MODE) ===============*/
 body.dark-theme {
+  --first-color: hsl(232, 53%, 62%);
+  --first-color-alt: hsl(232, 53%, 58%);
   --title-color: hsl(230, 48%, 85%);
   --text-color: hsl(230, 16%, 70%);
-  --border-color: hsl(230, 12%, 18%);
+  --text-color-light: hsl(230, 12%, 60%);
+  --border-color: hsl(230, 12%, 22%);
   --body-color: hsl(230, 12%, 8%);
   --container-color: hsl(230, 12%, 12%);
 }
 
-/*========== 
-	Color changes in some parts of 
-	the website, in dark theme
-==========*/
-.dark-theme .shadow-header{
+.dark-theme .shadow-header {
   box-shadow: 0 2px 16px hsla(0, 0%, 0%, .4);
 }
 
@@ -139,11 +131,7 @@ body.dark-theme {
   background-color: hsl(230, 16%, 25%);
 }
 
-.dark-theme::-webkit-scrollbar-thumb:hover {
-  background-color: hsl(230, 16%, 35%);
-}
-
-/*=============== REUSABLE CSS CLASSES ===============*/
+/*=============== REUSABLE CSS & MAIN LAYOUT ===============*/
 .container {
   max-width: 1220px;
   margin-inline: 1.5rem;
@@ -155,19 +143,67 @@ body.dark-theme {
 }
 
 .section {
-  padding-block: 4rem 1rem;
+  padding-block: 5rem 1rem;
 }
 
 .section__title {
   text-align: center;
   font-size: var(--h1-font-size);
-  font-family: var(--second-font);
-  margin-bottom: 2rem;
+  margin-bottom: 3rem; /* Jarak standar judul ke konten */
 }
 
 .main {
-  overflow: hidden; /* For animation ScrollReveal */
+  overflow: hidden;
 }
+
+.button {
+  display: inline-block;
+  background-color: var(--first-color);
+  color: var(--white-color);
+  font-weight: var(--font-semi-bold);
+  padding: 1.1rem 2rem;
+  border-radius: .5rem;
+  transition: .3s;
+  border: 2px solid transparent;
+}
+
+.button:hover {
+  box-shadow: 0 4px 24px hsla(232, 53%, 57%, .4);
+}
+
+.button--flex {
+  display: inline-flex;
+  align-items: center;
+  column-gap: .5rem;
+}
+
+.button--alt {
+    background-color: var(--title-color);
+    color: var(--container-color);
+}
+.button--alt:hover {
+    background-color: #333;
+    color: var(--white-color);
+}
+
+/* PERBAIKAN FINAL: Efek Hover Shadow di Dark Mode */
+.dark-theme .button:hover {
+    background-color: var(--first-color);
+    box-shadow: 0 4px 24px hsla(232, 53%, 62%, .4); /* Shadow lebih bold */
+}
+
+.dark-theme .button--alt {
+    background-color: transparent;
+    color: var(--first-color);
+    border: 2px solid var(--first-color);
+}
+
+.dark-theme .button--alt:hover {
+    background-color: var(--first-color);
+    color: hsl(230, 12%, 8%); /* Warna text disesuaikan dengan body dark */
+    box-shadow: 0 4px 24px hsla(232, 53%, 62%, .4);
+}
+
 
 /*=============== HEADER & NAV ===============*/
 .header {
@@ -187,23 +223,48 @@ body.dark-theme {
   align-items: center;
 }
 
+.nav__logo,
+.nav__actions i {
+  color: var(--title-color);
+}
+
 .nav__logo {
   display: inline-flex;
   align-items: center;
   column-gap: .5rem;
-  color: var(--first-color);
-  font-weight: var(--font-medium);
+  font-family: var(--body-font);
+  font-weight: var(--font-semi-bold);
 }
+
 .nav__logo i {
   font-size: 1.25rem;
 }
 
-.nav__brand{
-    height: 72px;
-    width: 72px;
+.nav__actions {
+  display: flex;
+  align-items: center;
+  column-gap: 1rem;
 }
 
-/* Navigation for mobile devices */
+.nav__actions i {
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: color .4s;
+}
+
+.nav__actions i:hover {
+  color: var(--first-color);
+}
+
+.active-link {
+  color: var(--first-color);
+}
+
+.shadow-header {
+  box-shadow: 0 2px 16px hsla(0, 0%, 0%, .1);
+}
+
+/* Navigasi untuk mobile */
 @media screen and (max-width: 1150px) {
   .nav__menu {
     position: fixed;
@@ -240,45 +301,28 @@ body.dark-theme {
   color: var(--first-color);
 }
 
-.nav__actions {
-  display: flex;
-  align-items: center;
-  column-gap: 1rem;
-}
-
-.nav__actions i {
-  font-size: 1.25rem;
-  color: var(--title-color);
-  cursor: pointer;
-  transition: color .4s;
-}
-
-.nav__actions i:hover {
-  color: var(--first-color);
-}
-
-/* Add shadow header */
-.shadow-header {
-  box-shadow: 0 2px 16px hsla(0, 0%, 0%, .1);
-}
-
-/* Active link */
-.active-link {
-  color: var(--first-color);
-}
-
-/*=============== SEARCH ===============*/
-.search {
+/*=============== SEARCH & LOGIN (Popups) ===============*/
+.search, .login {
   position: fixed;
   top: -100%;
   left: 0;
   width: 100%;
   height: 100%;
   z-index: var(--z-fixed);
-  background-color: hsla(230, 62%, 96%, .6);
+  background-color: hsla(230, 100%, 96%, .6);
   backdrop-filter: blur(16px);
-  padding: 8rem 1.5rem;
   transition: top .4s;
+}
+
+.search {
+  padding: 8rem 1.5rem;
+}
+
+.login {
+  display: grid;
+  align-items: center;
+  padding: 1.5rem;
+  text-align: center;
 }
 
 .search__form {
@@ -302,7 +346,7 @@ body.dark-theme {
   color: var(--text-color);
 }
 
-.search__close {
+.search__close, .login__close {
   position: absolute;
   top: 2rem;
   right: 2rem;
@@ -311,98 +355,21 @@ body.dark-theme {
   cursor: pointer;
 }
 
-/* Show search */
-.show-search {
+.show-search, .show-login {
   top: 0;
 }
 
-/*=============== LOGIN ===============*/
-.login {
-  position: fixed;
-  top: -100%;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: var(--z-fixed);
-  background-color: hsla(230, 62%, 96%, .6);
-  backdrop-filter: blur(16px);
-  align-items: center;
-  padding: 1.5rem;
-  text-align: center;
-  transition: top .4s;
+/* ==================================================
+   KONSOLIDASI SEMUA STYLE KUSTOM VINYLING
+   ================================================== */
+
+/* --- 1. HOME & PHILOSOPHY SECTION --- */
+/* PERBAIKAN: Jarak Hero ke Navbar */
+.home.section {
+  padding-top: 5rem; 
+  padding-bottom: 2rem; 
 }
 
-.login__form {
-  background-color: var(--container-color);
-  padding: 2rem 1.5rem;
-  border: 2px solid var(--border-color);
-  row-gap: 1.25rem;
-}
-
-.login__title {
-  font-size: var(--h2-font-size);
-}
-
-.login__group {
-  row-gap: 1.25rem;
-}
-
-.login__label {
-  display: block;
-  text-align: initial;
-  color: var(--title-color);
-  font-weight: var(--font-medium);
-  margin-bottom: .25rem;
-}
-
-.login__input {
-  width: 100%;
-  background-color: var(--container-color);
-  border: 2px solid var(--border-color);
-  padding: 1rem;
-  color: var(--text-color);
-}
-
-.login__signup, 
-.login__forgot {
-  display: block;
-  font-size: var(--small-font-size);
-}
-
-.login__signup {
-  margin-bottom: .5rem;
-}
-
-.login__signup a {
-  color: var(--first-color);
-  font-weight: var(--font-medium);
-}
-
-.login__forgot {
-  color: var(--first-color);
-  margin-bottom: 1.25rem;
-}
-
-.login__button {
-  width: 100%;
-  cursor: pointer;
-}
-
-.login__close {
-  position: absolute;
-  top: 2rem;
-  right: 2rem;
-  font-size: 2rem;
-  color: var(--title-color);
-  cursor: pointer;
-}
-
-/* Show login */
-.show-login {
-  top: 0;
-}
-
-/*=============== HOME ===============*/
 .home__swiper {
   margin: initial;
 }
@@ -423,6 +390,7 @@ body.dark-theme {
 
 .home__description {
   margin-bottom: 2rem;
+  padding-inline: 1rem;
 }
 
 .home__images {
@@ -439,289 +407,272 @@ body.dark-theme {
   scale: .7;
 }
 
-/* Swiper class */
 .swiper-slide-active,
 .swiper-slide-duplicate-active {
   scale: 1;
 }
 
-/*=============== BUTTON ===============*/
-.button {
-  display: inline-block;
-  background-color: var(--first-color);
-  color: var(--white-color);
-  font-weight: var(--font-semi-bold);
-  padding: 1rem 1.5rem;
-  transition: box-shadow .4s;
+/* PERBAIKAN: Jarak Philosophy ke Hero */
+.philosophy__container {
+  margin-top: 4rem;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(2, 1fr);
 }
 
-.button:hover {
-  box-shadow: 0 4px 32px hsla(230, 72%, 32%, .4);
-}
-
-/*=============== SERVICES ===============*/
-.services__container {
-  row-gap: 3rem;
-}
-
-.services__card {
+.philosophy__card {
+  background-color: var(--container-color);
+  padding: 2.5rem 2rem;
+  border-radius: 1rem;
   text-align: center;
+  border: 1px solid var(--border-color);
+  transition: transform .3s, box-shadow .3s;
 }
 
-.services__card i {
-  display: block;
-  font-size: 3rem;
+.philosophy__card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px hsla(0, 0%, 0%, .07);
+}
+
+.philosophy__card i {
+  font-size: 2.5rem;
   color: var(--first-color);
   margin-bottom: 1rem;
+  display: block;
 }
 
-.services__title {
+.philosophy__title {
   font-size: var(--h3-font-size);
   margin-bottom: .5rem;
 }
 
-/*=============== FEATURED ===============*/
-.featured__card {
-  position: relative;
+
+/* --- 2. ANNOUNCEMENTS BANNER --- */
+.announcements.section {
+  padding: 0;
+  /* PERBAIKAN: Jarak vertikal banner */
+  margin-block: 5rem;
+}
+
+.announcements__container.swiper {
+  border-radius: 1.5rem;
+}
+
+.announcements__slide {
+  padding: 5rem 2rem;
   text-align: center;
-  background-color: var(--container-color);
-  padding: 2rem;
-  overflow: hidden;
-  border: 2px solid var(--border-color);
-  transition: border .4s, background-color .4s;
-}
-
-.featured__img {
-  width: 150px;
-  margin: 0 auto .75rem;
-}
-
-.featured__title {
-  font-size: var(--h2-font-size);
-  margin-bottom: .5rem;
-}
-
-.featured__prices {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  column-gap: .75rem;
+  min-height: 400px;
+  /* PERBAIKAN: Gradient lebih cerah */
+  background-image: linear-gradient(135deg, hsl(230, 100%, 98%) 0%, hsl(232, 100%, 96%) 100%);
+}
+
+.dark-theme .announcements__slide {
+  background-image: linear-gradient(135deg, hsl(232, 22%, 24%) 0%, hsl(232, 16%, 15%) 100%);
+}
+
+.announcements__title {
+  font-size: var(--h2-font-size);
+  color: hsl(232, 20%, 30%);
   margin-bottom: 1.25rem;
 }
 
-.featured__discount {
-  color: var(--title-color);
+.announcements__description {
+  max-width: 550px;
+  margin-inline: auto;
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+  color: hsl(232, 15%, 48%);
+}
+
+.dark-theme .announcements__title {
+  color: hsl(0, 0%, 95%);
+}
+
+.dark-theme .announcements__description {
+  color: hsl(0, 0%, 75%);
+}
+
+.announcements__container .swiper-pagination-bullet {
+  background-color: var(--title-color);
+  opacity: .5;
+}
+
+.announcements__container .swiper-pagination-bullet-active {
+  background-color: var(--first-color);
+  opacity: 1;
+}
+
+/* --- 3. FEATURED SECTION --- */
+.featured__container {
+  align-items: center;
+  gap: 2rem;
+}
+
+.featured__image img {
+  border-radius: 1rem;
+  width: 100%;
+}
+
+.featured__artist {
+  font-family: var(--body-font);
+  font-size: var(--h3-font-size);
+  color: var(--text-color-light);
+}
+
+.featured__album-title {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  margin: 0.5rem 0 1rem 0;
+}
+
+.featured__description {
+  margin-bottom: 2rem;
 }
 
 .featured__price {
-  font-size: var(--small-font-size);
-  text-decoration: line-through;
-}
-
-.featured__card .button {
-  cursor: pointer;
-}
-
-.featured__actions {
-  display: inline-flex;
-  flex-direction: column;
-  row-gap: .75rem;
-  position: absolute;
-  top: 2rem;
-  right: -1.5rem;
-  transition: right .4s;
-}
-
-.featured__actions button {
-  background: none;
-  font-size: 1.25rem;
-  color: var(--first-color);
-  cursor: pointer;
-}
-
-.featured__card:hover .featured__actions {
-  right: 1.5rem;
-}
-
-/* Swiper class */
-.swiper-button-prev::after,
-.swiper-button-next::after {
-  content: "";
-}
-
-.swiper-button-prev,
-.swiper-button-next {
-  width: initial;
-  height: initial;
-  background-color: var(--container-color);
-  border: 2px solid var(--border-color);
-  padding: .5rem;
-  font-size: 1.5rem;
-  color: var(--first-color);
-  transition: border .4s, background-color .4s;
-}
-
-/*=============== DISCOUNT ===============*/
-.discount__container {
-  row-gap: 3.5rem;
-}
-
-.discount__data {
-  text-align: center;
-}
-
-.discount__title {
-  margin-bottom: 1rem;
-}
-
-.discount__description {
-  margin-bottom: 2rem;
-}
-
-.discount__images {
-  display: flex;
-  justify-content: center;
-}
-
-.discount__img-1, 
-.discount__img-2 {
-  width: 170px;
-}
-
-.discount__img-1 {
-  transform: translateX(1rem) rotate(-10deg);
-}
-
-.discount__img-2 {
-  transform: translateX(-1rem) rotate(10deg);
-}
-
-/*=============== NEW ===============*/
-.new__card {
-  display: flex;
-  align-items: center;
-  column-gap: 2.5rem;
-  background-color: var(--container-color);
-  padding: 1.5rem 1rem;
-  color: var(--text-color);
-  border: 2px solid var(--border-color);
-  transition: border .4s, background-color .4s;
-}
-
-.new__card:hover {
-  border: 2px solid var(--text-color);
-}
-
-.new__img {
-  width: 100px;
-}
-
-.new__title {
   font-size: var(--h2-font-size);
-  margin-bottom: .5rem;
-}
-
-.new__prices {
-  display: flex;
-  align-items: center;
-  column-gap: .75rem;
-  margin-bottom: .75rem;
-}
-
-.new__discount {
-  color: var(--title-color);
-}
-
-.new__price {
-  font-size: var(--small-font-size);
-  text-decoration: line-through;
-}
-
-.new__stars {
-  color: var(--first-color);
-}
-
-.new__swiper:nth-child(1) {
+  font-weight: 700;
   margin-bottom: 2rem;
 }
 
-/*=============== JOIN ===============*/
-.join__container {
-  position: relative;
-  padding-block: 3rem;
+/* --- 4. PRODUCT CATALOG --- */
+.product-grid__container {
+  display: grid;
+  gap: 2.5rem 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 }
 
-.join__bg {
-  position: absolute;
-  top: 0;
-  left: 0;
+.product-card {
+  background-color: var(--container-color);
+  border-radius: 1rem;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px hsla(0, 0%, 0%, .07);
+}
+
+.product-card__image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.product-card__image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  transition: transform 0.4s;
 }
 
-.join__data {
-  position: relative;
+.product-card:hover .product-card__image {
+  transform: scale(1.05);
 }
 
-.join__title {
-  color: var(--white-color);
+.product-card__content {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
 }
 
-.join__form {
-  display: grid;
-  row-gap: 1rem;
+.product-card__title {
+  font-family: var(--heading-font);
+  font-size: var(--h3-font-size);
+  font-weight: 700;
+  margin-bottom: 0.25rem;
 }
 
-.join__input {
-  padding: 1.25rem 1rem;
-  background-color: var(--body-color);
+.product-card__artist {
+  font-size: var(--normal-font-size);
+  color: var(--text-color-light);
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.product-card__link {
   color: var(--title-color);
-  transition: background-color .4s;
 }
 
-.join__input::placeholder {
-  color: var(--text-color);
+.product-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
 }
 
-.join__button {
-  padding-block: 1.25rem;
+.product-card__price {
+  font-size: var(--h3-font-size);
+  font-weight: 700;
+  color: var(--first-color);
+}
+
+.product-card__button {
+  background-color: var(--first-color);
+  color: var(--white-color);
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  font-size: 1.25rem;
   cursor: pointer;
+  transition: .3s;
+}
+.product-card__button:hover {
+  background-color: var(--first-color-alt);
 }
 
-/*=============== TESTIMONIAL ===============*/
+/* --- 5. TESTIMONIALS --- */
+/* PERBAIKAN: Menyamakan tinggi container testimoni */
 .testimonial__card {
-  text-align: center;
   background-color: var(--container-color);
-  padding: 2rem 3rem 2.5rem;
-  border: 2px solid var(--border-color);
-  transition: border .4s, background-color .4s;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px hsla(0, 0%, 0%, .05);
+  border: 1px solid var(--border-color);
+  text-align: center;
+  /* Tambahan untuk menyamakan tinggi */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .testimonial__img {
-  width: 100px;
+  width: 80px;
   border-radius: 50%;
   margin: 0 auto 1.5rem;
+  border: 2px solid var(--first-color-light);
 }
 
 .testimonial__title {
-  font-size: var(--h2-font-size);
-  margin-bottom: .75rem;
+  font-size: var(--h3-font-size);
+  margin-bottom: .25rem;
 }
 
 .testimonial__description {
   font-size: var(--small-font-size);
   margin-bottom: 1.25rem;
+  color: var(--text-color-light);
+  /* Tambahan untuk menyamakan tinggi */
+  flex-grow: 1;
 }
 
 .testimonial__stars {
   color: var(--first-color);
 }
 
-/*=============== FOOTER ===============*/
+/* --- 6. FOOTER --- */
 .footer {
-  padding-block: 4rem 6rem;
+  padding-block: 5rem 6rem;
 }
 
 .footer__container {
@@ -732,9 +683,10 @@ body.dark-theme {
   display: inline-flex;
   align-items: center;
   column-gap: .5rem;
-  color: var(--first-color);
+  color: var(--title-color);
   font-size: var(--h3-font-size);
-  font-family: var(--second-font);
+  font-family: var(--body-font);
+  font-weight: var(--font-semi-bold);
   margin-bottom: 1.25rem;
 }
 
@@ -785,25 +737,21 @@ body.dark-theme {
   margin-top: 5rem;
   text-align: center;
   font-size: var(--small-font-size);
+  color: var(--text-color-light);
 }
 
-/*=============== SCROLL BAR ===============*/
+/* --- 7. SCROLLBAR & SCROLL UP --- */
 ::-webkit-scrollbar {
   width: .6rem;
   border-radius: .5rem;
-  background-color: hsl(230, 16%, 85%);
+  background-color: hsl(230, 16%, 90%);
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: hsl(230, 16%, 65%);
+  background-color: hsl(230, 16%, 75%);
   border-radius: .5rem;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background-color: hsl(230, 16%, 55%);
-}
-
-/*=============== SCROLL UP ===============*/
 .scrollup {
   position: fixed;
   right: 1rem;
@@ -816,133 +764,70 @@ body.dark-theme {
   color: var(--title-color);
   z-index: var(--z-tooltip);
   transition: bottom .4s, transform .4s, background-color .4s;
+  border-radius: .25rem;
 }
 
 .scrollup:hover {
-  transform: translateY(-.5rem);
+  transform: translateY(-.25rem);
 }
 
-/* Show Scroll Up */
 .show-scroll {
   bottom: 6rem;
 }
 
 /*=============== BREAKPOINTS ===============*/
-/* For small devices */
-@media screen and (max-width: 320px) {
-  .container {
-    margin-inline: 1rem;
-  }
-
-  .nav__menu {
-    padding-inline: 3rem;
-  }
-
-  .discount__img-1, 
-  .discount__img-2 {
-    width: 140px;
-  }
-
-  .new__card {
-    flex-direction: column;
-  }
-
-  .testimonial__card {
-    padding-inline: 1rem;
-  }
-
-  .footer__data {
-    grid-template-columns: 1fr;
-    row-gap: 2rem;
-  }
-}
-
-/* For medium devices */
-@media screen and (min-width: 450px) {
-  .featured__card {
-    width: 290px;
-  }
-
-  .new__card {
-    width: 390px;
-  }
-
-  .testimonial__card {
-    width: 320px;
-  }
-}
-
 @media screen and (min-width: 576px) {
-  .search__form {
-    width: 500px;
-    margin-inline: auto;
-  }
-
   .login__form {
     width: 400px;
     justify-self: center;
   }
-
-  .search__close,
-  .login__close {
-    width: max-content;
-    top: 4rem;
-    left: 0;
-    right: 0;
+  .search__form {
+    width: 500px;
     margin-inline: auto;
   }
-
-  .nav__menu {
-    width: 380px;
-    margin-inline: auto;
-  }
-
-  .home__container,
-  .discount__container {
-    grid-template-columns: 420px;
-    justify-content: center;
-  }
-
-  .join__form {
-    width: 328px;
-    justify-self: center;
-  }
-
   .footer__data {
     grid-template-columns: repeat(3, max-content);
   }
 }
 
 @media screen and (min-width: 768px) {
-  .home__container {
-    grid-template-columns: 580px;
+  .featured__container {
+    grid-template-columns: 0.8fr 1fr;
+    gap: 4rem;
   }
-
-  .home__data {
-    width: 420px;
-    justify-self: center;
-  }
-
-  .services__container {
-    grid-template-columns: repeat(3, max-content);
-    justify-content: center;
-    column-gap: 5rem;
-  }
-
   .footer__container {
     grid-template-columns: repeat(2, max-content);
     justify-content: space-between;
   }
 }
 
-/* For large devices */
+@media screen and (min-width: 992px) {
+  .philosophy__container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
 @media screen and (min-width: 1150px) {
+  .container {
+    margin-inline: auto;
+  }
+
   .section {
-    padding-block: 6rem 2rem;
+    padding-block: 7rem 2rem;
   }
 
   .nav {
     height: calc(var(--header-height) + 2rem);
+    column-gap: 4rem;
+  }
+  .nav__menu {
+    position: initial;
+    width: initial;
+    margin-inline: auto 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .nav__list {
     column-gap: 4rem;
   }
   .nav__link i {
@@ -950,110 +835,33 @@ body.dark-theme {
   }
   .nav__link span {
     display: block;
-  }
-  .nav__menu {
-    width: initial;
-    margin-inline: auto 0;
-  }
-  .nav__list {
-    column-gap: 4rem;
-  }
-  .nav__link {
     font-weight: var(--font-medium);
   }
-
+  
   .dark-theme .nav__menu {
-    box-shadow: none;
+    background-color: transparent;
   }
 
-  .home__data {
-    width: initial;
-  }
-
-  .services__container {
-    column-gap: 10rem;
-  }
-  .services__card i {
-    font-size: 3.5rem;
-  }
-
-  .featured__container {
-    padding-top: 2rem;
-  }
-  .featured__title {
-    font-size: var(--h3-font-size);
-  }
-
-  .discount__container {
-    grid-template-columns: 615px 500px;
-    justify-content: space-between;
+  .home__container {
+    grid-template-columns: 435px 745px;
     align-items: center;
+    padding-block: 4rem 2rem;
   }
-  .discount__data {
-    order: 1;
-  }
-  .discount__data, 
-  .discount__title {
+  .home__data {
     text-align: initial;
   }
-  .discount__description {
-    margin-bottom: 3.5rem;
+  .home__description {
+    padding-inline: 0;
+    margin-bottom: 3rem;
   }
-  .discount__img-1, 
-  .discount__img-2 {
-    width: 300px;
-  }
-
-  .new__container {
-    padding-top: 2rem;
-  }
-  .new__card {
-    padding: 1.5rem;
-  }
-  .new__img {
-    width: 120px;
-  }
-  .new__title {
-    font-size: var(--h3-font-size);
+  .home__article, 
+  .home__img {
+    width: 290px;
   }
 
-  .join__bg {
-    object-position: 0 -5rem;
-  }
-
-  .testimonial__container {
-    padding-top: 2rem;
-  }
-  .testimonial__card {
-    padding-inline: 2rem;
-  }
-  .testimonial__title {
-    font-size: var(--h3-font-size);
-  }
-  .testimonial__description {
-    font-size: var(--normal-font-size);
-  }
-
-  .footer {
-    padding-block: 6rem 3rem;
-  }
   .footer__data {
     grid-template-columns: repeat(4, max-content);
     column-gap: 4.5rem;
-  }
-  .footer__logo, 
-  .footer__title {
-    font-size: var(--h2-font-size);
-    margin-bottom: 1.5rem;
-  }
-  .footer__links {
-    row-gap: 1rem;
-  }
-  .footer__social {
-    column-gap: 1.5rem;
-  }
-  .footer__social-link {
-    font-size: 1.5rem;
   }
   .footer__copy {
     margin-top: 7.5rem;
@@ -1067,95 +875,408 @@ body.dark-theme {
   }
 }
 
-@media screen and (min-width: 1220px) {
-  .container {
-    margin-inline: auto;
-  }
+/* ==================================================
+   STYLING HALAMAN DETAIL PRODUK
+   ================================================== */
 
-  .home__container {
-    grid-template-columns: 435px 745px;
+/* --- Layout Utama --- */
+.detail-page.section {
+    padding-block: 4rem;
+}
+
+.detail-page__container {
+    grid-template-columns: 1fr; /* 1 kolom di mobile */
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+@media screen and (min-width: 768px) {
+    .detail-page__container {
+        grid-template-columns: 1fr 1.2fr; /* 2 kolom di desktop */
+        gap: 3rem;
+    }
+}
+
+/* --- Kolom Gambar --- */
+.detail__image-column img {
+    width: 100%;
+    border-radius: 1rem;
+    box-shadow: 0 8px 24px hsla(0, 0%, 0%, .1);
+}
+
+/* --- Kolom Informasi --- */
+.detail__info-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail__title {
+    font-size: var(--h2-font-size);
+    line-height: 1.2;
+}
+
+.detail__artist {
+    font-family: var(--body-font);
+    font-size: var(--h3-font-size);
+    font-weight: var(--font-regular);
+    color: var(--text-color-light);
+    margin-bottom: 0.5rem;
+}
+
+.detail__price {
+    font-family: var(--heading-font);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--first-color);
+    margin-bottom: 1rem;
+}
+
+.detail__stock {
+    margin-bottom: 2rem;
+    font-weight: var(--font-medium);
+}
+.detail__stock .in-stock {
+    color: hsl(145, 63%, 42%);
+}
+.detail__stock .out-of-stock {
+    color: hsl(0, 63%, 42%);
+}
+.detail__stock i {
+    margin-right: .5rem;
+}
+
+/* --- Area Aksi (Tombol & Kuantitas) --- */
+.detail__actions {
+    display: flex;
     align-items: center;
-    padding-block: 7rem 2rem;
-  }
-  .home__data {
-    text-align: initial;
-  }
-  .home__description {
-    margin-bottom: 4rem;
-  }
-  .home__article, .home__img {
-    width: 290px;
-  }
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
 }
 
-.showcase .showcase-text {
-  padding: 3rem;
-}
-.showcase .showcase-img {
-  min-height: 30rem;
-  background-size: cover;
-}
-@media (min-width: 768px) {
-  .showcase .showcase-text {
-    padding: 7rem;
-  }
-}
-.container-fluid {
-  --bs-gutter-x: 1.5rem;
-  --bs-gutter-y: 0;
-  width: 100%;
-  padding-right: calc(var(--bs-gutter-x) * 0.5);
-  padding-left: calc(var(--bs-gutter-x) * 0.5);
-  margin-right: auto;
-  margin-left: auto;
-}
-.row {
-  --bs-gutter-x: 1.5rem;
-  --bs-gutter-y: 0;
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: calc(-1 * var(--bs-gutter-y));
-  margin-right: calc(-0.5 * var(--bs-gutter-x));
-  margin-left: calc(-0.5 * var(--bs-gutter-x));
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
 }
 
-.button-cart {
-  display: inline-block;
-  background-color: var(--first-color);
+.quantity-selector input[type="number"] {
+    width: 60px;
+    padding: .75rem;
+    border: 2px solid var(--border-color);
+    border-radius: .5rem;
+    text-align: center;
+    font-size: var(--normal-font-size);
+    font-weight: var(--font-semi-bold);
+    background-color: var(--container-color);
+}
+
+.detail__actions .button {
+    padding: .85rem 1.5rem;
+}
+.detail__actions .button[disabled] {
+    background-color: var(--text-color-light);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* --- Info Tambahan (Genre, dll) --- */
+.detail__meta-info {
+    margin-bottom: 1.5rem;
+    padding-top: 0.5rem;
+}
+.detail__meta-info p {
+    margin-bottom: .5rem;
+}
+
+/* --- Deskripsi & Tracklist di Bawah --- */
+.detail__additional-info {
+    margin-top: 4rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 4rem;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+}
+
+@media screen and (min-width: 992px) {
+    .detail__additional-info {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.detail__description h3,
+.detail__tracklist h3 {
+    font-family: var(--heading-font);
+    font-size: var(--h2-font-size);
+    margin-bottom: 1rem;
+}
+
+.detail__description p,
+.detail__tracklist p {
+    line-height: 1.8;
+    white-space: pre-wrap; /* Agar baris baru pada tracklist tetap tampil */
+}
+
+/* ===================================
+   STYLING UNTUK NAVIGASI BARU
+   =================================== */
+.nav__actions {
+    gap: 1.5rem; /* Memberi jarak antar ikon dan tombol auth */
+}
+
+/* Styling untuk link Login & Register */
+.nav__auth-links {
+    display: none; /* Sembunyikan di mobile secara default */
+}
+
+@media screen and (min-width: 1150px) {
+    .nav__auth-links {
+        display: inline-flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+}
+
+.nav__auth-link {
+    font-weight: var(--font-semi-bold);
+    color: var(--text-color);
+    transition: color .3s;
+}
+.nav__auth-link:hover {
+    color: var(--first-color);
+}
+
+.button--small {
+    padding: .6rem 1.2rem;
+}
+
+/* Styling untuk dropdown pengguna yang login */
+.nav__auth-dropdown {
+    display: none;
+}
+
+@media screen and (min-width: 1150px) {
+    .nav__auth-dropdown {
+        display: block;
+    }
+    .nav__user-name {
+        max-width: 100px; /* Batasi lebar nama agar tidak merusak layout */
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+/* ==================================================
+   GAYA FINAL UNTUK HALAMAN DETAIL PRODUK
+   (Versi Bersih dan Terpadu)
+   ================================================== */
+
+/* 1. Mengatasi Konten Tertutup Navbar */
+.detail-page.section {
+    padding-top: 8rem; /* Memberi jarak aman dari navbar */
+    padding-bottom: 5rem;
+}
+
+/* 2. Layout Utama & Kontrol Ukuran Gambar */
+.detail-page__container {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 kolom di mobile */
+    gap: 2.5rem;
+    align-items: flex-start;
+}
+
+@media screen and (min-width: 992px) {
+    .detail-page__container {
+        /* Kolom gambar dibatasi lebarnya, kolom info fleksibel */
+        grid-template-columns: minmax(auto, 400px) 1fr;
+        gap: 3rem; /* Jarak antar kolom dibuat lebih ringkas */
+    }
+}
+
+.detail__image-column img {
+    width: 100%;
+    border-radius: 1rem;
+    box-shadow: 0 8px 24px hsla(0, 0%, 0%, .1);
+    position: sticky; /* Membuat gambar "menempel" saat di-scroll */
+    top: 8rem; /* Jarak tempel dari atas */
+}
+
+/* 3. Penataan Jarak Konten di Kolom Kanan (Lebih Ringkas) */
+.detail__info-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail__title {
+    font-size: var(--h1-font-size);
+    line-height: 1.2;
+}
+
+.detail__artist {
+    font-family: var(--body-font);
+    font-size: var(--h2-font-size);
+    font-weight: var(--font-regular);
+    color: var(--text-color-light);
+    margin-bottom: 0.5rem; /* Jarak dipersempit */
+}
+
+.detail__price {
+    font-family: var(--heading-font);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--first-color);
+}
+
+.detail__stock {
+    margin-bottom: 1.5rem; /* Jarak dipersempit */
+    font-weight: var(--font-medium);
+}
+.detail__stock .in-stock { color: hsl(145, 63%, 42%); }
+.detail__stock .out-of-stock { color: hsl(0, 63%, 42%); }
+.detail__stock i { margin-right: .5rem; }
+
+.detail__actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.75rem; /* Jarak dipersempit */
+    flex-wrap: wrap;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.quantity-selector input[type="number"] {
+    width: 60px;
+    padding: .75rem;
+    border: 2px solid var(--border-color);
+    border-radius: .5rem;
+    text-align: center;
+    font-size: var(--normal-font-size);
+    font-weight: var(--font-semi-bold);
+    background-color: var(--container-color);
+}
+
+.detail__meta-info,
+.detail__description,
+.detail__tracklist {
+    padding-top: 1rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.detail__description h3,
+.detail__tracklist h3 {
+    font-family: var(--heading-font);
+    font-size: var(--h2-font-size);
+    margin-bottom: 0.5rem;
+}
+
+.detail__description p,
+.detail__tracklist p {
+    line-height: 1.8;
+    color: var(--text-color-light);
+}
+
+.detail__tracklist p {
+    white-space: pre-wrap;
+    background-color: var(--body-color);
+    padding: 1.5rem;
+    border-radius: .5rem;
+}
+
+.dark-theme .detail__tracklist p {
+    background-color: hsl(230, 12%, 15%);
+}
+
+
+/* 4. Gaya Final Tombol 'Add to Cart' */
+.detail__button {
+    /* Gaya dasar (warna biru, dll) diwarisi dari kelas .button global */
+    display: inline-block;
+  background-color: var(--first-color) !important;
   color: var(--white-color);
   font-weight: var(--font-semi-bold);
-  padding: 1rem 1.5rem;
-  transition: box-shadow .4s;
+  padding: 1.1rem 2rem;
+  border-radius: .5rem;
+  transition: .3s;
+  border: 2px solid transparent;
+  }
+
+.detail__button i {
+    font-size: 1.25rem;
 }
 
-.container-carousel {
-  --bs-gutter-x: 1.5rem;
-  --bs-gutter-y: 0;
-  width: 100%;
-  padding-right: calc(var(--bs-gutter-x) * 0.5);
-  padding-left: calc(var(--bs-gutter-x) * 0.5);
-  margin-right: auto;
-  margin-left: auto;
+.detail__button:hover {
+    transform: translateY(-2px); /* Efek sedikit mengangkat saat hover */
+    box-shadow: 0 6px 24px hsla(232, 53%, 57%, .5); /* Shadow lebih jelas */
 }
 
-.carousel{
-  width: 100%;
-  padding-right: calc(var(--bs-gutter-x) * 0.5);
-  padding-left: calc(var(--bs-gutter-x) * 0.5);
-  margin-right: auto;
-  margin-left: auto;
+/* Khusus untuk dark mode, pastikan warna latar tidak berubah saat hover */
+.dark-theme .detail__button:hover {
+    background-color: var(--first-color); /* Eksplisit agar tidak berubah */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px hsla(232, 53%, 62%, .4);
 }
 
-.imgcarousel{
-  width: 100vw;
+.detail__button[disabled] {
+    background-color: var(--first-color);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
 }
 
-.imgcarousel img{
-  width: max-content;
+/* ==================================================
+   REVISI LAYOUT DETAIL: SUB-GRID INFORMASI UTAMA
+   ================================================== */
+
+/* 1. Definisi Sub-Grid */
+.detail__primary-info-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Default 1 kolom untuk mobile */
+    gap: 1.5rem;
+    margin-bottom: 1.5rem; /* Jarak ke meta info di bawahnya */
 }
 
-.store__container img{
-  width: 100%;
-  height: 2%;
-  background-size: cover;
+@media screen and (min-width: 768px) {
+    .detail__primary-info-grid {
+        /* 2 kolom di desktop: Teks di kiri, Aksi di kanan */
+        grid-template-columns: 1fr auto;
+        gap: 2rem;
+        align-items: flex-start;
+    }
+}
+
+/* 2. Penataan Kolom Aksi (Kanan) */
+.detail__primary-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Rata kiri di dalam kolomnya */
+    gap: 1.5rem; /* Jarak antara stok dan tombol aksi */
+}
+
+@media screen and (min-width: 768px) {
+    .detail__primary-actions {
+        align-items: flex-end; /* Rata kanan di dalam kolomnya di desktop */
+    }
+    .detail__actions {
+        justify-content: flex-end; /* Memastikan tombol rata kanan jika wrap */
+    }
+}
+
+/* 3. Menghapus Margin Ganda */
+/* Karena jarak sudah diatur oleh grid-gap dan flex-gap, kita hapus margin bawah */
+.detail__price,
+.detail__stock,
+.detail__actions {
+    margin-bottom: 0;
+}
+
+/* 4. Penyesuaian Tombol Aksi di dalam Flex */
+.detail__actions form {
+    flex-shrink: 0; /* Mencegah tombol menyusut */
 }

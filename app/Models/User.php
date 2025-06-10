@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -42,4 +44,25 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    // Relationship dengan Cart
+    public function cart(): HasOne
+    {
+        return $this->hasOne(Cart::class);
+    }
+
+    // Relationship dengan Orders
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    // Method untuk get atau create cart
+    public function getOrCreateCart()
+    {
+        if (!$this->cart) {
+            $this->cart()->create();
+        }
+        return $this->cart;
+    }
 }

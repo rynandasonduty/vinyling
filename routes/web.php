@@ -1,28 +1,28 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\VinylController; // Pastikan ini di-import
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
 */
 
-Route::get('/', function () {
-    return view('landingpage');
-});
+// Rute untuk Halaman Utama (Landing Page)
+Route::get('/', [VinylController::class, 'index'])->name('home');
 
-Route::get('/home', function () {
-    return view('store');
-})->middleware(['auth', 'verified'])->name('store');
+// Rute untuk Halaman Detail Produk - INI YANG HILANG
+Route::get('/vinyl/{id}', [VinylController::class, 'show'])->name('vinyl.show');
 
+// Rute Bawaan Laravel Breeze untuk Pengguna yang Login
 Route::middleware('auth')->group(function () {
+    // Anda bisa membuat rute dashboard di sini jika perlu, contoh:
+    // Route::get('/dashboard', function () {
+    //     return view('dashboard');
+    // })->name('dashboard');
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

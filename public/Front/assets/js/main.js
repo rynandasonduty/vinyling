@@ -4,7 +4,6 @@ const searchButton = document.getElementById('search-button'),
       searchContent = document.getElementById('search-content')
 
 /*===== SEARCH SHOW =====*/
-/* Validate if constant exists */
 if(searchButton){
   searchButton.addEventListener('click', () =>{
     searchContent.classList.add('show-search')
@@ -12,7 +11,6 @@ if(searchButton){
 }
   
 /*===== SEARCH HIDDEN =====*/
-/* Validate if constant exists */
 if(searchClose){
   searchClose.addEventListener('click', () =>{
     searchContent.classList.remove('show-search')
@@ -25,7 +23,6 @@ const loginButton = document.getElementById('login-button'),
       loginContent = document.getElementById('login-content')
 
 /*===== LOGIN SHOW =====*/
-/* Validate if constant exists */
 if(loginButton){
   loginButton.addEventListener('click', () =>{
     loginContent.classList.add('show-login')
@@ -33,7 +30,6 @@ if(loginButton){
 }
   
 /*===== LOGIN HIDDEN =====*/
-/* Validate if constant exists */
 if(loginClose){
   loginClose.addEventListener('click', () =>{
     loginContent.classList.remove('show-login')
@@ -43,9 +39,8 @@ if(loginClose){
 /*=============== ADD SHADOW HEADER ===============*/
 const shadowHeader = () =>{
   const header = document.getElementById('header')
-  // When the scroll is greater than 50 viewport height, add the shadow-header class to the header tag
   this.scrollY >= 50 ? header.classList.add('shadow-header') 
-                     : header.classList.remove('shadow-header')
+                      : header.classList.remove('shadow-header')
 }
 window.addEventListener('scroll', shadowHeader)
 
@@ -70,6 +65,9 @@ let swiperHome = new Swiper('.home__swiper', {
 })
 
 /*=============== FEATURED SWIPER ===============*/
+// Note: This is from your original file. We are not using a swiper for the new "Featured" section.
+// If you create a new featured swiper, you can uncomment this.
+/*
 let swiperFeatured = new Swiper('.featured__swiper', {
   loop: true,
   spaceBetween: 16,
@@ -89,12 +87,15 @@ let swiperFeatured = new Swiper('.featured__swiper', {
     },
   },
 })
+*/
 
-/*=============== NEW SWIPER ===============*/
+/*=============== NEW SWIPER (KATALOG VINYL) ===============*/
+// This swiper handles your product catalog.
 let swiperNew = new Swiper('.new__swiper', {
-  loop: true,
+  loop: false, // Disarankan false agar tidak aneh saat animasi interval
   spaceBetween: 16,
   slidesPerView: 'auto',
+  grabCursor: true,
 
   breakpoints:{
     1150: {
@@ -121,76 +122,108 @@ let swiperTestimonial = new Swiper('.testimonial__swiper', {
 
 /*=============== SHOW SCROLL UP ===============*/ 
 const scrollUp = () =>{
-	const scrollUp = document.getElementById('scroll-up')
-    // When the scroll is higher than 350 viewport height, add the show-scroll class to the a tag with the scrollup class
-	this.scrollY >= 350 ? scrollUp.classList.add('show-scroll')
-						: scrollUp.classList.remove('show-scroll')
+  const scrollUp = document.getElementById('scroll-up')
+    // When the scroll is higher than 350 viewport height, add the show-scroll class
+  this.scrollY >= 350 ? scrollUp.classList.add('show-scroll')
+                      : scrollUp.classList.remove('show-scroll')
 }
 window.addEventListener('scroll', scrollUp)
 
-/*=============== SCROLL SECTIONS ACTIVE LINK ===============*/
+
+/* =====================================================================
+  MODIFIKASI DIMULAI DARI SINI
+=====================================================================
+*/
+
+/*=============== SCROLL SECTIONS ACTIVE LINK (VERSI LEBIH UPDATE) ===============*/
+// Kode ini menggantikan versi lama Anda untuk memastikan highlighting navigasi berjalan mulus.
 const sections = document.querySelectorAll('section[id]')
     
 const scrollActive = () =>{
-  const scrollDown = window.scrollY
+  const scrollY = window.pageYOffset;
 
-	sections.forEach(current =>{
-		const sectionHeight = current.offsetHeight,
-			  sectionTop = current.offsetTop - 58,
-			  sectionId = current.getAttribute('id'),
-			  sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
+  sections.forEach(current =>{
+    const sectionHeight = current.offsetHeight,
+          sectionTop = current.offsetTop - 58, // 58px adalah tinggi header
+          sectionId = current.getAttribute('id'),
+          sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
 
-		if(scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight){
-			sectionsClass.classList.add('active-link')
-		}else{
-			sectionsClass.classList.remove('active-link')
-		}                                                    
-	})
+    if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight){
+      sectionsClass.classList.add('active-link')
+    }else{
+      sectionsClass.classList.remove('active-link')
+    }                                                    
+  })
 }
 window.addEventListener('scroll', scrollActive)
 
-/*=============== DARK LIGHT THEME ===============*/ 
+
+/*=============== DARK LIGHT THEME (TETAP SAMA) ===============*/ 
 const themeButton = document.getElementById('theme-button')
 const darkTheme = 'dark-theme'
 const iconTheme = 'ri-sun-line'
 
-// Previously selected topic (if user selected)
 const selectedTheme = localStorage.getItem('selected-theme')
 const selectedIcon = localStorage.getItem('selected-icon')
 
-// We obtain the current theme that the interface has by validating the dark-theme class
 const getCurrentTheme = () => document.body.classList.contains(darkTheme) ? 'dark' : 'light'
 const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'ri-moon-line' : 'ri-sun-line'
 
-// We validate if the user previously chose a topic
 if (selectedTheme) {
-  // If the validation is fulfilled, we ask what the issue was to know if we activated or deactivated the dark
   document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme)
   themeButton.classList[selectedIcon === 'ri-moon-line' ? 'add' : 'remove'](iconTheme)
 }
 
-// Activate / deactivate the theme manually with the button
 themeButton.addEventListener('click', () => {
-    // Add or remove the dark / icon theme
     document.body.classList.toggle(darkTheme)
     themeButton.classList.toggle(iconTheme)
-    // We save the theme and the current icon that the user chose
     localStorage.setItem('selected-theme', getCurrentTheme())
     localStorage.setItem('selected-icon', getCurrentIcon())
 })
 
-/*=============== SCROLL REVEAL ANIMATION ===============*/
-const sr = ScrollReveal({
-  origin: 'top',
-  distance: '60px',
-  duration: 2500,
-  delay: 400,
-  // reset: true, // Animations repeat
-})
 
-sr.reveal(`.home__data, .featured__container, .new__container, 
-           .join__data, .testimonial__container, .footer`)
-sr.reveal(`.home__images`, {delay: 600})
-sr.reveal(`.services__card`, {interval: 100})
-sr.reveal(`.discount__data`, {origin: 'left'})
-sr.reveal(`.discount__images`, {origin: 'right'})
+/*=============== MODIFIKASI TOTAL: SCROLL REVEAL ANIMATION (Untuk efek lebih profesional) ===============*/
+// Blok ini menggantikan seluruh konfigurasi sr lama Anda dengan yang lebih terperinci dan elegan.
+if (typeof ScrollReveal !== 'undefined') {
+    const sr = ScrollReveal({
+        origin: 'top',      // Animasi default datang dari atas
+        distance: '60px',   // Jarak pergerakan animasi
+        duration: 2500,     // Durasi animasi dalam milidetik
+        delay: 300,         // Delay global sebelum animasi
+        reset: false        // Penting: false agar animasi tidak berulang setiap kali scroll
+    });
+
+    // Animasikan Hero Section dan Footer
+    sr.reveal(`.home__data, .footer__container`);
+    sr.reveal(`.home__images`, { origin: 'bottom' });
+
+    // Animasikan seksi "Featured Album"
+    sr.reveal(`.featured__image`, { origin: 'left', distance: '80px' });
+    sr.reveal(`.featured__data`, { origin: 'right', distance: '80px', delay: 400 });
+
+    // Animasikan kartu Services dan Katalog Produk (vinyl) dengan efek berurutan
+    // `interval` akan membuat kartu muncul satu per satu, sangat elegan!
+    sr.reveal(`.services__card`, { interval: 100 });
+    sr.reveal(`.product-card`, { interval: 100 });
+
+    // Animasikan seksi Testimonial
+    sr.reveal(`.testimonial__swiper`, { origin: 'bottom' });
+}
+
+/*=============== ANNOUNCEMENTS SWIPER ===============*/
+let swiperAnnouncements = new Swiper('.announcements__container', {
+  loop: true,
+  grabCursor: true,
+  slidesPerView: 'auto',
+  centeredSlides: 'auto',
+
+  autoplay: {
+    delay: 4000, // Ganti slide setiap 5 detik
+    disableOnInteraction: false,
+  },
+
+  pagination: {
+    el: '.swiper-pagination',
+    clickable: true,
+  },
+});
