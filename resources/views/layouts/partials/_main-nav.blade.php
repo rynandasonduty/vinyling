@@ -3,11 +3,11 @@
         <a href="{{ route('home') }}" class="nav__logo">
             <i class="ri-disc-line"></i> Vinyling
         </a>
-        
+
         <div class="nav__menu">
             <ul class="nav__list">
                 <li class="nav__item">
-                    <a href="{{ route('home') }}#home" class="nav__link active-link">
+                    <a href="{{ route('home') }}#home" class="nav__link">
                         <i class="ri-home-line"></i> <span>Home</span>
                     </a>
                 </li>
@@ -33,39 +33,34 @@
             <i class="ri-search-line search-button" id="search-button"></i>
             <i class="ri-moon-line change-theme" id="theme-button"></i>
 
-            {{-- LOGIKA OTENTIKASI PENGGUNA DIMULAI DI SINI --}}
             @auth
-                {{-- Jika pengguna LOGIN, tampilkan dropdown nama --}}
-                <div class="nav__auth-dropdown">
-                    <x-dropdown align="right" width="48">
-                        <x-slot name="trigger">
-                            <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-700 bg-gray-100 hover:text-gray-900 focus:outline-none transition ease-in-out duration-150">
-                                <div class="nav__user-name">{{ Auth::user()->name }}</div>
-                                <div class="ms-1">
-                                    <i class="ri-arrow-down-s-line"></i>
-                                </div>
-                            </button>
-                        </x-slot>
+                <a href="{{ route('cart.index') }}" class="nav__cart-link">
+                    <i class="ri-shopping-cart-line"></i>
+                </a>
+                <div class="nav__dropdown">
+                    <button class="nav__dropdown-trigger">
+                        <span class="nav__user-name">{{ Auth::user()->name }}</span>
+                        <i class="ri-arrow-down-s-line"></i>
+                    </button>
+                    <div class="nav__dropdown-menu">
+                        <a href="{{ route('profile.orders') }}" class="nav__dropdown-item">Riwayat Pesanan</a>
+                        <a href="{{ route('profile.edit') }}" class="nav__dropdown-item">Setting</a>
 
-                        <x-slot name="content">
-                            <x-dropdown-link :href="route('profile.edit')">
-                                {{ __('Profile') }}
-                            </x-dropdown-link>
+                        <div class="nav__dropdown-divider"></div>
 
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <x-dropdown-link :href="route('logout')"
-                                        onclick="event.preventDefault(); this.closest('form').submit();">
-                                    {{ __('Log Out') }}
-                                </x-dropdown-link>
-                            </form>
-                        </x-slot>
-                    </x-dropdown>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <a href="{{ route('logout') }}" class="nav__dropdown-item"
+                                onclick="event.preventDefault(); this.closest('form').submit();">
+                                Logout
+                            </a>
+                        </form>
+                    </div>
                 </div>
             @endauth
 
             @guest
-                {{-- Jika pengguna adalah TAMU, tampilkan link Login & Register --}}
+                {{-- Link untuk tamu --}}
                 <div class="nav__auth-links">
                     <a href="{{ route('login') }}" class="nav__auth-link">Log In</a>
                     <a href="{{ route('register') }}" class="button button--small">Register</a>

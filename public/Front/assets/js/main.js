@@ -1,229 +1,217 @@
-/*=============== SEARCH ===============*/
-const searchButton = document.getElementById('search-button'),
-      searchClose = document.getElementById('search-close'),
-      searchContent = document.getElementById('search-content')
+/*=============== UI INTERACTIONS ===============*/
+const setupUIInteractions = () => {
+    // Search Popup
+    const searchButton = document.getElementById('search-button');
+    const searchClose = document.getElementById('search-close');
+    const searchContent = document.getElementById('search-content');
+    if (searchButton) {
+        searchButton.addEventListener('click', () => searchContent.classList.add('show-search'));
+    }
+    if (searchClose) {
+        searchClose.addEventListener('click', () => searchContent.classList.remove('show-search'));
+    }
 
-/*===== SEARCH SHOW =====*/
-if(searchButton){
-  searchButton.addEventListener('click', () =>{
-    searchContent.classList.add('show-search')
-  })
-}
-  
-/*===== SEARCH HIDDEN =====*/
-if(searchClose){
-  searchClose.addEventListener('click', () =>{
-    searchContent.classList.remove('show-search')
-  })
-}
+    // Login Popup (jika masih digunakan di suatu tempat)
+    const loginButton = document.getElementById('login-button');
+    const loginClose = document.getElementById('login-close');
+    const loginContent = document.getElementById('login-content');
+    if (loginButton) {
+        loginButton.addEventListener('click', () => loginContent.classList.add('show-login'));
+    }
+    if (loginClose) {
+        loginClose.addEventListener('click', () => loginContent.classList.remove('show-login'));
+    }
 
-/*=============== LOGIN ===============*/
-const loginButton = document.getElementById('login-button'),
-      loginClose = document.getElementById('login-close'),
-      loginContent = document.getElementById('login-content')
+    // Shadow on Header Scroll
+    const shadowHeader = () => {
+        const header = document.getElementById('header');
+        if (header) {
+            window.scrollY >= 50 ? header.classList.add('shadow-header') : header.classList.remove('shadow-header');
+        }
+    };
+    window.addEventListener('scroll', shadowHeader);
 
-/*===== LOGIN SHOW =====*/
-if(loginButton){
-  loginButton.addEventListener('click', () =>{
-    loginContent.classList.add('show-login')
-  })
-}
-  
-/*===== LOGIN HIDDEN =====*/
-if(loginClose){
-  loginClose.addEventListener('click', () =>{
-    loginContent.classList.remove('show-login')
-  })
-}
+    // Show Scroll Up Button
+    const scrollUp = () => {
+        const scrollUpButton = document.getElementById('scroll-up');
+        if (scrollUpButton) {
+            window.scrollY >= 350 ? scrollUpButton.classList.add('show-scroll') : scrollUpButton.classList.remove('show-scroll');
+        }
+    };
+    window.addEventListener('scroll', scrollUp);
+};
 
-/*=============== ADD SHADOW HEADER ===============*/
-const shadowHeader = () =>{
-  const header = document.getElementById('header')
-  this.scrollY >= 50 ? header.classList.add('shadow-header') 
-                      : header.classList.remove('shadow-header')
-}
-window.addEventListener('scroll', shadowHeader)
+/*=============== LIBRARY INITIALIZATIONS ===============*/
+const setupLibraries = () => {
+    // Home Swiper
+    if (document.querySelector('.home__swiper')) {
+        new Swiper('.home__swiper', {
+            loop: true,
+            spaceBetween: -24,
+            grabCursor: true,
+            slidesPerView: 'auto',
+            centeredSlides: true,
+            autoplay: { delay: 3000, disableOnInteraction: false },
+            breakpoints: { 1220: { spaceBetween: -32 } },
+        });
+    }
 
-/*=============== HOME SWIPER ===============*/
-let swiperHome = new Swiper('.home__swiper', {
-  loop: true,
-  spaceBetween: -24,
-  grabCursor: true,
-  slidesPerView: 'auto',
-  centeredSlides: 'auto',
+    // Announcements Swiper
+    if (document.querySelector('.announcements__container')) {
+        new Swiper('.announcements__container', {
+            loop: true,
+            grabCursor: true,
+            slidesPerView: 'auto',
+            centeredSlides: true,
+            autoplay: { delay: 4000, disableOnInteraction: false },
+            pagination: { el: '.swiper-pagination', clickable: true },
+        });
+    }
 
-  autoplay: {
-    delay: 3000,
-    disableOnInteraction: false,
-  },
+    // Testimonial Swiper
+    if (document.querySelector('.testimonial__swiper')) {
+        new Swiper('.testimonial__swiper', {
+            loop: true,
+            spaceBetween: 16,
+            grabCursor: true,
+            slidesPerView: 'auto',
+            centeredSlides: true,
+            breakpoints: { 1150: { slidesPerView: 3, centeredSlides: false } },
+        });
+    }
 
-  breakpoints:{
-    1220: {
-      spaceBetween: -32,
-    },
-  },
-})
+    // ScrollReveal Animation
+    if (typeof ScrollReveal !== 'undefined') {
+        const sr = ScrollReveal({
+            origin: 'top',
+            distance: '60px',
+            duration: 2500,
+            delay: 300,
+            reset: false
+        });
+        sr.reveal('.home__data, .footer__container');
+        sr.reveal('.home__images, .testimonial__swiper', { origin: 'bottom' });
+        sr.reveal('.featured__image, .announcements__container', { origin: 'left' });
+        sr.reveal('.featured__data', { origin: 'right' });
+        sr.reveal('.philosophy__card, .product-card', { interval: 100 });
+    }
+};
 
-/*=============== FEATURED SWIPER ===============*/
-// Note: This is from your original file. We are not using a swiper for the new "Featured" section.
-// If you create a new featured swiper, you can uncomment this.
-/*
-let swiperFeatured = new Swiper('.featured__swiper', {
-  loop: true,
-  spaceBetween: 16,
-  grabCursor: true,
-  slidesPerView: 'auto',
-  centeredSlides: 'auto',
+/*=============== DYNAMIC PAGE FEATURES ===============*/
+const setupPageFeatures = () => {
+    // Scroll Sections Active Link
+    const sections = document.querySelectorAll('section[id]');
+    const scrollActive = () => {
+        const scrollY = window.pageYOffset;
+        sections.forEach(current => {
+            const sectionHeight = current.offsetHeight;
+            const sectionTop = current.offsetTop - 58;
+            const sectionId = current.getAttribute('id');
+            const navLink = document.querySelector('.nav__menu a[href*=' + sectionId + ']');
+            if (navLink) {
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    navLink.classList.add('active-link');
+                } else {
+                    navLink.classList.remove('active-link');
+                }
+            }
+        });
+    };
+    window.addEventListener('scroll', scrollActive);
 
-  navigation: {
-    nextEl: '.swiper-button-next',
-    prevEl: '.swiper-button-prev',
-  },
-  
-  breakpoints:{
-    1150: {
-      slidesPerView: 4,
-      centeredSlides: false,
-    },
-  },
-})
-*/
+    // Dark/Light Theme
+    const themeButton = document.getElementById('theme-button');
+    if (themeButton) {
+        const darkTheme = 'dark-theme';
+        const iconTheme = 'ri-sun-line';
+        const selectedTheme = localStorage.getItem('selected-theme');
+        const selectedIcon = localStorage.getItem('selected-icon');
+        const getCurrentTheme = () => document.body.classList.contains(darkTheme) ? 'dark' : 'light';
+        const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'ri-moon-line' : 'ri-sun-line';
 
-/*=============== NEW SWIPER (KATALOG VINYL) ===============*/
-// This swiper handles your product catalog.
-let swiperNew = new Swiper('.new__swiper', {
-  loop: false, // Disarankan false agar tidak aneh saat animasi interval
-  spaceBetween: 16,
-  slidesPerView: 'auto',
-  grabCursor: true,
+        if (selectedTheme) {
+            document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme);
+            themeButton.classList[selectedIcon === 'ri-moon-line' ? 'add' : 'remove'](iconTheme);
+        }
+        themeButton.addEventListener('click', () => {
+            document.body.classList.toggle(darkTheme);
+            themeButton.classList.toggle(iconTheme);
+            localStorage.setItem('selected-theme', getCurrentTheme());
+            localStorage.setItem('selected-icon', getCurrentIcon());
+        });
+    }
+};
 
-  breakpoints:{
-    1150: {
-      slidesPerView: 3,
-    },
-  },
-})
-
-/*=============== TESTIMONIAL SWIPER ===============*/
-let swiperTestimonial = new Swiper('.testimonial__swiper', {
-  loop: true,
-  spaceBetween: 16,
-  grabCursor: true,
-  slidesPerView: 'auto',
-  centeredSlides: 'auto',
-
-  breakpoints:{
-    1150: {
-      slidesPerView: 3,
-      centeredSlides: false,
-    },
-  },
-})
-
-/*=============== SHOW SCROLL UP ===============*/ 
-const scrollUp = () =>{
-  const scrollUp = document.getElementById('scroll-up')
-    // When the scroll is higher than 350 viewport height, add the show-scroll class
-  this.scrollY >= 350 ? scrollUp.classList.add('show-scroll')
-                      : scrollUp.classList.remove('show-scroll')
-}
-window.addEventListener('scroll', scrollUp)
-
-
-/* =====================================================================
-  MODIFIKASI DIMULAI DARI SINI
-=====================================================================
-*/
-
-/*=============== SCROLL SECTIONS ACTIVE LINK (VERSI LEBIH UPDATE) ===============*/
-// Kode ini menggantikan versi lama Anda untuk memastikan highlighting navigasi berjalan mulus.
-const sections = document.querySelectorAll('section[id]')
-    
-const scrollActive = () =>{
-  const scrollY = window.pageYOffset;
-
-  sections.forEach(current =>{
-    const sectionHeight = current.offsetHeight,
-          sectionTop = current.offsetTop - 58, // 58px adalah tinggi header
-          sectionId = current.getAttribute('id'),
-          sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
-
-    if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight){
-      sectionsClass.classList.add('active-link')
-    }else{
-      sectionsClass.classList.remove('active-link')
-    }                                                    
-  })
-}
-window.addEventListener('scroll', scrollActive)
-
-
-/*=============== DARK LIGHT THEME (TETAP SAMA) ===============*/ 
-const themeButton = document.getElementById('theme-button')
-const darkTheme = 'dark-theme'
-const iconTheme = 'ri-sun-line'
-
-const selectedTheme = localStorage.getItem('selected-theme')
-const selectedIcon = localStorage.getItem('selected-icon')
-
-const getCurrentTheme = () => document.body.classList.contains(darkTheme) ? 'dark' : 'light'
-const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'ri-moon-line' : 'ri-sun-line'
-
-if (selectedTheme) {
-  document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme)
-  themeButton.classList[selectedIcon === 'ri-moon-line' ? 'add' : 'remove'](iconTheme)
-}
-
-themeButton.addEventListener('click', () => {
-    document.body.classList.toggle(darkTheme)
-    themeButton.classList.toggle(iconTheme)
-    localStorage.setItem('selected-theme', getCurrentTheme())
-    localStorage.setItem('selected-icon', getCurrentIcon())
-})
-
-
-/*=============== MODIFIKASI TOTAL: SCROLL REVEAL ANIMATION (Untuk efek lebih profesional) ===============*/
-// Blok ini menggantikan seluruh konfigurasi sr lama Anda dengan yang lebih terperinci dan elegan.
-if (typeof ScrollReveal !== 'undefined') {
-    const sr = ScrollReveal({
-        origin: 'top',      // Animasi default datang dari atas
-        distance: '60px',   // Jarak pergerakan animasi
-        duration: 2500,     // Durasi animasi dalam milidetik
-        delay: 300,         // Delay global sebelum animasi
-        reset: false        // Penting: false agar animasi tidak berulang setiap kali scroll
-    });
-
-    // Animasikan Hero Section dan Footer
-    sr.reveal(`.home__data, .footer__container`);
-    sr.reveal(`.home__images`, { origin: 'bottom' });
-
-    // Animasikan seksi "Featured Album"
-    sr.reveal(`.featured__image`, { origin: 'left', distance: '80px' });
-    sr.reveal(`.featured__data`, { origin: 'right', distance: '80px', delay: 400 });
-
-    // Animasikan kartu Services dan Katalog Produk (vinyl) dengan efek berurutan
-    // `interval` akan membuat kartu muncul satu per satu, sangat elegan!
-    sr.reveal(`.services__card`, { interval: 100 });
-    sr.reveal(`.product-card`, { interval: 100 });
-
-    // Animasikan seksi Testimonial
-    sr.reveal(`.testimonial__swiper`, { origin: 'bottom' });
-}
-
-/*=============== ANNOUNCEMENTS SWIPER ===============*/
-let swiperAnnouncements = new Swiper('.announcements__container', {
-  loop: true,
-  grabCursor: true,
-  slidesPerView: 'auto',
-  centeredSlides: 'auto',
-
-  autoplay: {
-    delay: 4000, // Ganti slide setiap 5 detik
-    disableOnInteraction: false,
-  },
-
-  pagination: {
-    el: '.swiper-pagination',
-    clickable: true,
-  },
+/*=============== EXECUTION ===============*/
+document.addEventListener('DOMContentLoaded', () => {
+    setupUIInteractions();
+    setupLibraries();
+    setupPageFeatures();
 });
+
+const setupAjaxCart = () => {
+    document.querySelectorAll('form[action*="/cart/add/"]').forEach(form => {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault(); // Hentikan submit form biasa
+
+            const action = this.getAttribute('action');
+            const button = this.querySelector('button[type="submit"]');
+            const icon = button.querySelector('i');
+            const originalIconClass = icon.className;
+
+            // Tampilkan loading state
+            icon.className = 'ri-loader-4-line ri-spin';
+            button.disabled = true;
+
+            fetch(action, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                    'Accept': 'application/json',
+                },
+                body: new FormData(this)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Tampilkan notifikasi sukses (akan kita buat stylingnya)
+                    showToast(data.message);
+
+                    // Update angka di ikon keranjang (jika ada)
+                    // const cartCountElement = document.getElementById('cart-count');
+                    // if(cartCountElement) cartCountElement.innerText = data.cart_count;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showToast('An error occurred.', 'error');
+            })
+            .finally(() => {
+                // Kembalikan tombol ke keadaan semula
+                setTimeout(() => {
+                    icon.className = 'ri-check-line'; // Tampilkan centang sesaat
+                    setTimeout(() => {
+                         icon.className = originalIconClass;
+                         button.disabled = false;
+                    }, 1000);
+                }, 500);
+            });
+        });
+    });
+}
+
+// Fungsi untuk menampilkan notifikasi toast
+const showToast = (message, type = 'success') => {
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.innerText = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.classList.add('show'), 100);
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => document.body.removeChild(toast), 500);
+    }, 3000);
+}
+
+// Panggil fungsi ini saat DOM dimuat
+// document.addEventListener('DOMContentLoaded', () => { ... setupAjaxCart(); ... });

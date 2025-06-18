@@ -414,7 +414,7 @@ body.dark-theme {
 
 /* PERBAIKAN: Jarak Philosophy ke Hero */
 .philosophy__container {
-  margin-top: 4rem;
+  margin-top: 2.5rem;
   display: grid;
   gap: 1.5rem;
   grid-template-columns: repeat(2, 1fr);
@@ -422,7 +422,7 @@ body.dark-theme {
 
 .philosophy__card {
   background-color: var(--container-color);
-  padding: 2.5rem 2rem;
+  padding: 2rem 1.5rem;
   border-radius: 1rem;
   text-align: center;
   border: 1px solid var(--border-color);
@@ -597,6 +597,12 @@ body.dark-theme {
 .product-card__artist {
   font-size: var(--normal-font-size);
   color: var(--text-color-light);
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.product-card__year {
+  font-size: var(--small-font-size);
   margin-bottom: 1rem;
   flex-grow: 1;
 }
@@ -968,7 +974,8 @@ body.dark-theme {
     text-align: center;
     font-size: var(--normal-font-size);
     font-weight: var(--font-semi-bold);
-    background-color: var(--container-color);
+    background-color: var(--container-color) !important;
+    color: var(--text-color-light);
 }
 
 .detail__actions .button {
@@ -1279,4 +1286,780 @@ body.dark-theme {
 /* 4. Penyesuaian Tombol Aksi di dalam Flex */
 .detail__actions form {
     flex-shrink: 0; /* Mencegah tombol menyusut */
+}
+
+/* Styling untuk Halaman Auth (Login/Register) */
+.auth-page {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+/* ==================================================
+   GAYA UNTUK HALAMAN KERANJANG & INVOICE
+   ================================================== */
+
+/* --- 1. Halaman Keranjang (Cart Page) --- */
+.cart-page.section {
+    padding-top: 8rem;
+    padding-bottom: 5rem;
+}
+
+.cart__container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+@media screen and (min-width: 992px) {
+    .cart__container {
+        grid-template-columns: 1.8fr 1fr;
+    }
+}
+
+/* --- Daftar Item di Keranjang --- */
+.cart__items {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    gap: 1.5rem;
+    align-items: center;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.cart-item__img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: .5rem;
+}
+
+.cart-item__title {
+    font-size: var(--h3-font-size);
+    font-family: var(--heading-font);
+    color: var(--title-color);
+    margin-bottom: .25rem;
+}
+
+.cart-item__artist {
+    font-size: var(--small-font-size);
+    color: var(--text-color-light);
+    margin-bottom: .5rem;
+}
+
+.cart-item__price {
+    font-weight: var(--font-semi-bold);
+    color: var(--first-color);
+}
+
+.cart-item__actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.cart-item__form {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.cart-item__form input[type="number"] {
+    width: 50px;
+    padding: .5rem;
+    border: 1px solid var(--border-color);
+    border-radius: .25rem;
+    text-align: center;
+}
+
+.button--link, .button--link-danger {
+    background: none;
+    color: var(--first-color);
+    font-weight: var(--font-medium);
+    cursor: pointer;
+    font-size: var(--normal-font-size);
+}
+
+.button--link-danger {
+    color: hsl(0, 70%, 50%);
+    font-size: 1.25rem; /* Ukuran ikon hapus */
+}
+
+.cart-item__subtotal {
+    text-align: right;
+    font-weight: var(--font-semi-bold);
+    font-size: var(--h3-font-size);
+}
+
+/* --- Ringkasan Pesanan (Order Summary) --- */
+.cart__summary {
+    background-color: var(--container-color);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 2rem;
+    position: sticky;
+    top: 8rem; /* Jarak dari atas saat sticky */
+}
+
+.cart__summary h2 {
+    font-size: var(--h2-font-size);
+    font-family: var(--heading-font);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.summary-line.total {
+    font-size: var(--h3-font-size);
+    font-weight: var(--font-semi-bold);
+    color: var(--title-color);
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px dashed var(--border-color);
+}
+
+/* --- Tampilan Keranjang Kosong --- */
+.cart-empty {
+    text-align: center;
+    padding: 4rem 2rem;
+    border: 2px dashed var(--border-color);
+    border-radius: 1rem;
+}
+.cart-empty h2 {
+    font-size: var(--h1-font-size);
+    margin-bottom: .5rem;
+}
+.cart-empty p {
+    margin-bottom: 2rem;
+    color: var(--text-color-light);
+}
+
+/* --- 2. Halaman Invoice --- */
+.invoice-page.section {
+    padding-top: 8rem;
+    padding-bottom: 5rem;
+    background-color: var(--body-color);
+}
+
+.invoice-box {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem;
+    background-color: var(--white-color);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 16px hsla(0, 0%, 0%, .1);
+    border-radius: .5rem;
+}
+
+.dark-theme .invoice-box {
+    background-color: var(--container-color);
+}
+
+.invoice-header {
+    text-align: center;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+}
+.invoice-header h2 {
+    font-size: 2.5rem;
+    font-family: var(--heading-font);
+    color: var(--first-color);
+}
+.invoice-header p {
+    color: var(--text-color-light);
+}
+
+.invoice-body h3 {
+    font-size: var(--h3-font-size);
+    margin-bottom: 1.5rem;
+}
+
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+}
+.invoice-table th, .invoice-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+.invoice-table thead th {
+    background-color: var(--body-color);
+    color: var(--title-color);
+    font-weight: var(--font-semi-bold);
+}
+.invoice-table td:nth-child(2),
+.invoice-table td:nth-child(3),
+.invoice-table td:nth-child(4) {
+    text-align: right;
+}
+
+.invoice-footer {
+    border-top: 2px solid var(--border-color);
+    padding-top: 2rem;
+    text-align: right;
+    margin-bottom: 3rem;
+}
+.invoice-footer p {
+    margin-bottom: .5rem;
+    font-size: var(--h3-font-size);
+}
+.invoice-footer p:last-child {
+    font-size: var(--normal-font-size);
+    color: var(--text-color-light);
+    margin-bottom: 0;
+}
+.invoice-footer p strong {
+    color: var(--title-color);
+}
+
+.invoice-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 2rem;
+}
+
+@media print {
+    body, .invoice-page.section {
+        background-color: #fff !important;
+    }
+    .header, .footer, .invoice-actions {
+        display: none !important;
+    }
+    .invoice-box {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        max-width: 100%;
+    }
+}
+
+/* ===================================
+   GAYA PAGINATION (REVISI FINAL & MODERN)
+   =================================== */
+.pagination__container {
+    margin-top: 4rem;
+    display: flex;
+    justify-content: center;
+}
+
+/* Menata wrapper <nav> yang dibuat oleh Laravel */
+.pagination__container nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Menyembunyikan teks "Showing 1 to 12 of 50 results" */
+.pagination__container p.text-sm {
+    display: none;
+}
+
+/* Menata wrapper utama dari link-link pagination */
+.pagination__container nav > div.hidden {
+    display: flex;
+    align-items: center;
+    background-color: var(--container-color);
+    border: 1px solid var(--border-color);
+    border-radius: .75rem; /* Sudut lebih membulat */
+    overflow: hidden;
+    box-shadow: 0 4px 12px hsla(0, 0%, 0%, .07);
+}
+
+/* Gaya untuk setiap item (angka, panah, titik-titik) */
+.pagination__container a,
+.pagination__container span {
+    display: inline-flex; /* Menggunakan inline-flex agar ikon dan teks sejajar */
+    align-items: center;
+    justify-content: center;
+    padding: .75rem;
+    min-width: 44px; /* Lebar minimum untuk setiap tombol */
+    height: 44px;
+    color: var(--text-color);
+    border-left: 1px solid var(--border-color);
+    transition: .3s;
+    font-size: var(--normal-font-size);
+    font-weight: var(--font-medium);
+}
+
+/* Menghilangkan border pada item pertama */
+.pagination__container a:first-child,
+.pagination__container span:first-child {
+    border-left: none;
+}
+
+/* Efek Hover */
+.pagination__container a:hover {
+    background-color: var(--first-color-light);
+    color: var(--title-color);
+}
+
+/* Menata halaman yang sedang aktif */
+.pagination__container span[aria-current="page"] span {
+    background-color: var(--first-color);
+    color: var(--white-color);
+    font-weight: var(--font-semi-bold);
+}
+
+/* Menata tombol Previous/Next yang non-aktif */
+.pagination__container span[aria-disabled="true"] span {
+    background-color: transparent;
+    color: var(--text-color-light);
+    cursor: not-allowed;
+}
+.pagination__container span[aria-disabled="true"] svg {
+    fill: var(--text-color-light);
+}
+
+/* Mengganti teks "Previous" & "Next" dengan ikon panah */
+.pagination__container nav a[rel="prev"],
+.pagination__container nav a[rel="next"] {
+    font-size: 1.25rem;
+}
+.pagination__container nav a[rel="prev"] svg,
+.pagination__container nav a[rel="next"] svg {
+    width: 20px;
+    height: 20px;
+}
+.pagination__container nav span > svg { /* Untuk panah yang disabled */
+     width: 20px;
+    height: 20px;
+}
+
+/* ===================================
+   GAYA HALAMAN PROFIL & RIWAYAT PESANAN
+   =================================== */
+.profile-page.section {
+    padding-top: 8rem;
+    padding-bottom: 5rem;
+}
+
+.orders-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--container-color);
+    border: 1px solid var(--border-color);
+    border-radius: .75rem;
+    overflow: hidden;
+    box-shadow: 0 4px 12px hsla(0, 0%, 0%, .05);
+}
+
+.orders-table thead {
+    background-color: var(--first-color-light);
+}
+
+.orders-table th {
+    padding: 1rem 1.5rem;
+    text-align: left;
+    font-size: var(--small-font-size);
+    color: var(--title-color);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.orders-table td {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-color);
+    vertical-align: middle;
+}
+
+.orders-table tbody tr:hover {
+    background-color: var(--body-color);
+}
+
+.status-badge {
+    padding: .25rem .75rem;
+    border-radius: 1rem;
+    font-size: var(--small-font-size);
+    font-weight: var(--font-semi-bold);
+    text-transform: capitalize;
+}
+.status-badge.status-completed {
+    background-color: hsl(145, 63%, 90%);
+    color: hsl(145, 63%, 22%);
+}
+.dark-theme .status-badge.status-completed {
+    background-color: hsla(145, 63%, 42%, 0.2);
+    color: hsl(145, 63%, 80%);
+}
+
+/* Membuat tabel responsif di mobile */
+@media screen and (max-width: 768px) {
+    .orders-table thead {
+        display: none;
+    }
+    .orders-table, .orders-table tbody, .orders-table tr, .orders-table td {
+        display: block;
+        width: 100%;
+    }
+    .orders-table tr {
+        margin-bottom: 1.5rem;
+        border: 1px solid var(--border-color);
+        border-radius: .5rem;
+        padding: 1rem 0;
+    }
+    .orders-table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        border-top: none;
+    }
+    .orders-table td:not(:last-child) {
+        border-bottom: 1px dashed var(--border-color);
+    }
+    .orders-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 1.5rem;
+        width: 45%;
+        padding-right: 1rem;
+        text-align: left;
+        font-weight: var(--font-semi-bold);
+        color: var(--title-color);
+    }
+}
+
+/* ===================================
+   GAYA FINAL: DROPDOWN, SETTING & FORM
+   =================================== */
+
+/* --- 1. Dropdown Navigasi --- */
+.nav__dropdown {
+    position: relative;
+    display: none; /* Sembunyikan di mobile */
+}
+
+@media screen and (min-width: 1150px) {
+    .nav__dropdown {
+        display: block; /* Tampilkan di desktop */
+    }
+}
+
+.nav__dropdown-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    cursor: pointer;
+    background-color: var(--first-color-light);
+    color: var(--title-color);
+    padding: .5rem 1rem;
+    border-radius: .5rem;
+    transition: .3s;
+}
+.nav__dropdown-trigger:hover {
+    background-color: hsl(230, 50%, 90%);
+}
+.dark-theme .nav__dropdown-trigger {
+    background-color: hsl(230, 12%, 20%);
+    color: var(--title-color);
+}
+.dark-theme .nav__dropdown-trigger:hover {
+    background-color: hsl(230, 12%, 25%);
+}
+.nav__user-name {
+    font-weight: var(--font-medium);
+}
+.nav__dropdown-trigger i {
+    font-size: 1.25rem;
+}
+
+.nav__dropdown-menu {
+    position: absolute;
+    top: calc(100% + .75rem);
+    right: 0;
+    width: 200px;
+    background-color: var(--container-color);
+    border: 1px solid var(--border-color);
+    border-radius: .75rem;
+    padding: .5rem;
+    box-shadow: 0 8px 16px hsla(0, 0%, 0%, .1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: .3s;
+    z-index: var(--z-fixed);
+}
+
+.nav__dropdown:hover .nav__dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nav__dropdown-item {
+    display: block;
+    padding: .75rem 1rem;
+    border-radius: .25rem;
+    color: var(--text-color);
+    font-weight: var(--font-medium);
+    transition: .3s;
+}
+.nav__dropdown-item:hover {
+    background-color: var(--body-color);
+    color: var(--first-color);
+}
+
+.nav__dropdown-divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: .5rem 0;
+}
+
+
+/* --- 2. Halaman Setting --- */
+.profile-settings-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    gap: 2rem;
+}
+.settings-card {
+    background-color: var(--container-color);
+    padding: 2.5rem;
+    border-radius: .75rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px hsla(0, 0%, 0%, .05);
+}
+.settings-card__title {
+    font-family: var(--heading-font);
+    font-size: var(--h2-font-size);
+    color: var(--title-color);
+}
+.settings-card__description {
+    margin-top: .5rem;
+    font-size: var(--small-font-size);
+    color: var(--text-color-light);
+}
+
+/* --- 3. Form di Halaman Setting --- */
+.settings-card form {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+.form__input {
+    font-family: var(--body-font);
+    border: 1px solid var(--border-color);
+    border-radius: .5rem;
+    background-color: var(--body-color);
+    color: var(--text-color);
+    transition: border-color .3s, box-shadow .3s;
+    width: 100%;
+    margin-top: .5rem;
+    padding: .75rem 1rem;
+}
+.form__input:focus {
+    border-color: var(--first-color);
+    box-shadow: 0 0 0 2px hsla(232, 53%, 57%, .2);
+    outline: none;
+}
+.settings-card label {
+    font-family: var(--body-font);
+    font-weight: var(--font-semi-bold);
+    color: var(--title-color);
+}
+
+/* Tombol-tombol di form setting */
+.settings-card form .flex {
+    align-items: center;
+    gap: 1rem;
+}
+.settings-card form button.button {
+    padding: .75rem 1.5rem;
+}
+.settings-card form .text-sm.text-gray-600 {
+    color: var(--text-color-light);
+}
+.dark-theme .settings-card .text-sm.text-gray-600 {
+    color: var(--text-color-light);
+}
+.settings-card button.text-red-600 {
+    background-color: hsl(0, 65%, 55%) !important;
+}
+.settings-card button.text-red-600:hover {
+     background-color: hsl(0, 65%, 50%) !important;
+}
+
+/* ===================================
+   GAYA UNTUK FITUR ULASAN PENGGUNA
+   =================================== */
+.detail__reviews-section {
+    margin-top: 4rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 4rem;
+}
+
+.review-form-container, .review-login-prompt {
+    max-width: 700px;
+    margin: 0 auto 4rem auto;
+    background-color: var(--container-color);
+    padding: 2rem;
+    border-radius: .75rem;
+    border: 1px solid var(--border-color);
+}
+.review-form-container h4 {
+    font-family: var(--heading-font);
+    font-size: var(--h2-font-size);
+    margin-bottom: 1.5rem;
+}
+.review-form-container .form-group {
+    margin-bottom: 1.5rem;
+}
+
+/* Star Rating Input */
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: .25rem;
+}
+.star-rating input[type="radio"] {
+    display: none;
+}
+.star-rating label {
+    font-size: 2rem;
+    color: var(--border-color);
+    cursor: pointer;
+    transition: color .2s;
+}
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: hsl(45, 100%, 50%);
+}
+
+/* Daftar Ulasan */
+.reviews-list {
+    display: grid;
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.review-card {
+    background-color: var(--container-color);
+    padding: 1.5rem;
+    border-radius: .5rem;
+    border: 1px solid var(--border-color);
+}
+.review-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .5rem;
+}
+.review-card__author {
+    font-weight: var(--font-semi-bold);
+    color: var(--title-color);
+}
+.review-card__date {
+    font-size: var(--small-font-size);
+    color: var(--text-color-light);
+}
+.review-card__rating {
+    margin-bottom: 1rem;
+    color: var(--border-color);
+}
+.review-card__rating i.is-active {
+    color: hsl(45, 100%, 50%);
+}
+.review-card__comment {
+    line-height: 1.7;
+}
+
+/* ===================================
+   GAYA UNTUK FITUR FILTER PRODUK
+   =================================== */
+.filter-bar__container {
+    margin-bottom: 3rem;
+    padding: 1.5rem;
+    background-color: var(--container-color);
+    border: 1px solid var(--border-color);
+    border-radius: .75rem;
+}
+
+.filter-bar__form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1.5rem;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    flex-grow: 1;
+}
+
+.filter-group label {
+    font-size: var(--small-font-size);
+    font-weight: var(--font-semi-bold);
+    color: var(--title-color);
+}
+
+.filter__select {
+    width: 100%;
+    padding: .75rem;
+    border: 1px solid var(--border-color);
+    border-radius: .5rem;
+    background-color: var(--body-color);
+    color: var(--text-color);
+    font-family: var(--body-font);
+    cursor: pointer;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 1rem 2rem;
+    border-radius: .5rem;
+    background-color: hsl(145, 63%, 42%);
+    color: #fff;
+    box-shadow: 0 4px 12px hsla(0, 0%, 0%, .2);
+    transform: translateY(150%);
+    transition: transform .5s ease-in-out;
+    z-index: 1001;
+}
+.toast.show {
+    transform: translateY(0);
+}
+.toast.error {
+    background-color: hsl(0, 70%, 50%);
 }

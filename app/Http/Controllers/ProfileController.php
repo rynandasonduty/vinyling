@@ -57,4 +57,20 @@ class ProfileController extends Controller
 
         return Redirect::to('/');
     }
+
+    public function orderHistory(Request $request): View
+    {
+        // Ambil data pesanan milik pengguna yang sedang login
+        $orders = $request->user()
+                          ->orders() // Menggunakan relasi 'orders' yang sudah kita buat
+                          ->with('items') // Ambil juga detail itemnya agar efisien
+                          ->latest() // Urutkan dari yang terbaru
+                          ->paginate(10); // Gunakan pagination agar tidak berat
+
+        // Kirim data ke view baru
+        return view('profile.order-history', [
+            'user' => $request->user(),
+            'orders' => $orders,
+        ]);
+    }
 }

@@ -65,4 +65,10 @@ class User extends Authenticatable
         }
         return $this->cart;
     }
+    public function reviews()
+{
+    return $this->hasMany(Review::class);
+}
+
+
 }
