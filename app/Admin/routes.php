@@ -1,6 +1,10 @@
 <?php
 
+use App\Admin\Controllers\SalesControllers;
+use App\Admin\Controllers\UserManagementControllers;
+use App\Admin\Controllers\VinylControllers;
 use Illuminate\Routing\Router;
+use OpenAdmin\Admin\Facades\Admin;
 
 Admin::routes();
 
@@ -12,7 +16,7 @@ Route::group([
 ], function (Router $router) {
 
     $router->get('/', 'HomeController@index')->name('home');
-    $router->resource('book-sections', BookSectionController::class);
     $router->resource('vinyls', VinylControllers::class);
-
+    $router->resource('user-managements', UserManagementControllers::class);
+    $router->resource('sales', SalesControllers::class);
 });
